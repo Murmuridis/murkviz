@@ -1,0 +1,13 @@
+@font-face{font-family:Yeseva;src:url(yeseva-cyr.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Yeseva;src:url(yeseva-lat.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Nunito;font-weight:700;src:url(nunito-cyr-700.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Nunito;font-weight:700;src:url(nunito-lat-700.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Nunito;font-weight:900;src:url(nunito-cyr-900.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Nunito;font-weight:900;src:url(nunito-lat-900.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+:root{--night:#0c2a27;--deep:#071b19;--pine:#17443d;--snow:#f6f1e6;--dim:#a9c4bb;--mand:#f28b25;--gold:#ecc15a;
+--c0:#c9363f;--c1:#2f7fb0;--c2:#d98a12;--c3:#3c9152}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--night);color:var(--snow);font:700 1em Nunito,Roboto,sans-serif}
+h1,h2,.disp{font-family:Yeseva,serif;font-weight:400;line-height:1.15}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+[hidden]{display:none!important}

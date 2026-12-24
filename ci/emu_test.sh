@@ -1,0 +1,48 @@
+#!/bin/bash
+# Партия на эмуляторе Android TV: пульт через adb, два игрока через curl.
+set -x
+OUT=emu-out; mkdir -p $OUT; echo "проверка началась" > $OUT/result.txt
+B=http://127.0.0.1:18099
+shot() { sleep "${2:-1}"; adb exec-out screencap -p > "$OUT/$1.png"; }
+key() { for k in "$@"; do adb shell input keyevent "KEYCODE_$k"; sleep 0.8; done; }
+get() { curl -s -m 25 "$B/api/state?v=0" | python3 -c "import json,sys;s=json.load(sys.stdin);print(s.get('$1',''))"; }
+say() { echo "$*" >> $OUT/result.txt; }
+adb install -r build/apk/MurKviz.apk
+adb logcat -c
+adb shell am start -W -n nl.mikem.murkviz/.MainActivity
+adb forward tcp:18099 tcp:8099
+shot 01_start 15
+say "WebView: $(adb shell dumpsys webviewupdate | grep -m1 'Current WebView')"
+say "фаза после запуска: $(get phase), адрес: $(get url)"
+curl -s -X POST "$B/api/join?id=aaaaaaaaaaaa&name=%D0%91%D0%B0%D1%81%D1%8F"
+curl -s -X POST "$B/api/join?id=bbbbbbbbbbbb&name=%D0%9C%D1%83%D1%80%D0%BE%D1%87%D0%BA%D0%B0"
+# телефоны остаются на связи
+(while true; do curl -s -m 20 "$B/api/state?id=aaaaaaaaaaaa&v=0" >/dev/null; curl -s -m 20 "$B/api/state?id=bbbbbbbbbbbb&v=0" >/dev/null; sleep 1; done) & POLL=$!
+shot 02_lobby 2
+key DPAD_DOWN; shot 03_topics 1
+key DPAD_RIGHT DPAD_CENTER; shot 04_topic_off 1
+key DPAD_CENTER BACK
+say "после выбора тем: $(get phase)"
+key DPAD_RIGHT; say "один раунд: $(get single) (ждём False)"
+key DPAD_LEFT; say "один раунд: $(get single) (ждём True)"
+key DPAD_CENTER; shot 05_intro 1
+say "после OK: $(get phase)"
+for n in $(seq 1 23); do
+  for i in $(seq 1 40); do [ "$(get phase)" = question ] && break; sleep 0.3; done
+  K=$(curl -s "$B/api/state?v=0" | python3 -c "import json,sys;s=json.load(sys.stdin);print('mel' if 'mel' in s else 'img' if 'img' in s else 'text')")
+  [ -f $OUT/q_$K.png ] || shot q_$K 1.5
+  if [ $n = 3 ]; then key BACK; say "пауза: $(get paused) (ждём True)"; shot 06_pause 1; key DPAD_CENTER; say "пауза: $(get paused) (ждём False)"; fi
+  ST=$(get step)
+  curl -s -X POST "$B/api/answer?id=aaaaaaaaaaaa&a=0&step=$ST"; curl -s -X POST "$B/api/answer?id=bbbbbbbbbbbb&a=1&step=$ST"
+  for i in $(seq 1 20); do [ "$(get phase)" = reveal ] && break; sleep 0.2; done
+  [ -f $OUT/r_$K.png ] || shot r_$K 1
+  adb shell input keyevent KEYCODE_DPAD_CENTER
+done
+sleep 2; say "конец: $(get phase) (ждём final)"
+shot 07_final 2
+key HOME; sleep 2; adb shell am start -n nl.mikem.murkviz/.MainActivity; shot 08_back 3
+key BACK; sleep 2; say "процесс на экране после «Назад»: $(adb shell dumpsys activity activities | grep -c 'mResumedActivity.*murkviz') (ждём 0)"
+kill $POLL
+adb logcat -d | grep -E "AndroidRuntime|chromium.*(ERROR|Uncaught)|murkviz.*(Exception|ANR)" | head -40 > $OUT/errors.txt
+say "строк с ошибками: $(wc -l < $OUT/errors.txt)"
+cat $OUT/result.txt

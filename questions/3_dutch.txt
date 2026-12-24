@@ -1,0 +1,507 @@
+@слова: еда|Что значит слово «{k}»?
+brood=Хлеб
+boter=Сливочное масло
+melk=Молоко
+kaas=Сыр
+ei=Яйцо
+vlees=Мясо
+kip=Курица
+vis=Рыба
+groente=Овощи
+ui=Лук
+wortel=Морковь
+komkommer=Огурец
+aardbei=Клубника
+druif=Виноград
+citroen=Лимон
+suiker=Сахар
+zout=Соль
+soep=Суп
+rijst=Рис
+knoflook=Чеснок
+kers=Вишня
+peer=Груша
+paddenstoel=Гриб
+honing=Мёд
+@слова: дом|Что означает «{k}»?
+keuken=Кухня
+slaapkamer=Спальня
+badkamer=Ванная
+raam=Окно
+deur=Дверь
+dak=Крыша
+trap=Лестница
+muur=Стена
+vloer=Пол
+tuin=Сад
+sleutel=Ключ
+kast=Шкаф
+bed=Кровать
+spiegel=Зеркало
+kussen=Подушка
+deken=Одеяло
+gordijn=Занавеска
+lepel=Ложка
+vork=Вилка
+mes=Нож
+bord=Тарелка
+kopje=Чашка
+koelkast=Холодильник
+stofzuiger=Пылесос=Дословно — «сосущий пыль», как и по-русски.
+@слова: животные|Какое животное по-нидерландски «{k}»?
+paard=Лошадь
+koe=Корова
+varken=Свинья
+schaap=Овца
+geit=Коза
+eend=Утка
+konijn=Кролик
+muis=Мышь
+vos=Лиса
+beer=Медведь
+kikker=Лягушка
+vlinder=Бабочка
+schildpad=Черепаха=Дословно — «жаба со щитом».
+egel=Ёж
+eekhoorn=Белка
+uil=Сова
+bij=Пчела
+spin=Паук
+olifant=Слон
+aap=Обезьяна
+@слова: погода и природа|Как перевести слово «{k}»?
+regen=Дождь
+sneeuw=Снег
+ijs=Лёд=А ещё это мороженое.
+wind=Ветер
+wolk=Облако
+zon=Солнце
+maan=Луна
+ster=Звезда
+onweer=Гроза
+mist=Туман
+regenboog=Радуга
+bos=Лес
+zee=Море
+berg=Гора
+bloem=Цветок
+gras=Трава
+vuur=Огонь
+@слова: тело и одежда|Переведите: «{k}».
+hoofd=Голова
+oog=Глаз
+oor=Ухо
+neus=Нос
+mond=Рот
+tand=Зуб
+hals=Шея
+schouder=Плечо
+knie=Колено
+buik=Живот
+rug=Спина
+vinger=Палец руки
+haar=Волосы
+jas=Куртка
+broek=Брюки
+trui=Свитер
+jurk=Платье
+schoen=Ботинок
+sjaal=Шарф
+handschoen=Перчатка=Дословно — «ботинок для руки».
+riem=Ремень
+muts=Шапка
+@слова: город и работа|Как это по-русски: «{k}»?
+gemeente=Муниципалитет
+bakker=Пекарь
+slager=Мясник
+kapper=Парикмахер
+huisarts=Семейный врач
+tandarts=Зубной врач
+verpleegkundige=Медсестра или медбрат
+brandweer=Пожарная служба
+politie=Полиция
+apotheek=Аптека
+bibliotheek=Библиотека
+kerk=Церковь
+brug=Мост
+snelweg=Автомагистраль
+stoplicht=Светофор
+vliegveld=Аэропорт
+buurman=Сосед
+rekening=Счёт
+vergadering=Совещание
+collega=Коллега
+salaris=Зарплата
+sollicitatie=Отклик на вакансию
+baan=Работа, должность
+belasting=Налог
+verzekering=Страховка
+afspraak=Договорённость о встрече
+@глаголы|Что значит глагол «{k}»?
+wachten=Ждать
+zoeken=Искать
+vinden=Находить
+beginnen=Начинать
+vergeten=Забывать
+begrijpen=Понимать
+betalen=Платить
+koken=Готовить еду
+schoonmaken=Убирать, чистить
+luisteren=Слушать
+vragen=Спрашивать
+antwoorden=Отвечать
+lachen=Смеяться
+huilen=Плакать
+zwemmen=Плавать
+rijden=Ехать, водить
+wandelen=Гулять
+verhuizen=Переезжать
+verkopen=Продавать
+lenen=Брать или давать взаймы
+helpen=Помогать
+breien=Вязать на спицах
+haken=Вязать крючком
+naaien=Шить
+proberen=Пробовать, пытаться
+@обратный перевод|Как по-нидерландски «{k}»?
+сегодня=vandaag
+завтра=morgen
+вчера=gisteren
+всегда=altijd
+никогда=nooit
+иногда=soms
+часто=vaak
+уже=al
+вместе=samen
+может быть=misschien
+неделя=week
+год=jaar
+утро=ochtend
+вечер=avond
+ночь=nacht
+понедельник=maandag
+среда=woensdag
+пятница=vrijdag
+суббота=zaterdag
+весна=lente
+осень=herfst
+зима=winter
+лето=zomer
+@обратный перевод|Как сказать по-нидерландски: «{k}»?
+красный=rood
+синий=blauw
+зелёный=groen
+жёлтый=geel
+чёрный=zwart
+белый=wit
+серый=grijs
+коричневый=bruin
+муж=man
+дочь=dochter
+сын=zoon
+сестра=zus
+брат=broer
+бабушка=oma
+внук=kleinzoon
+племянница или кузина=nicht
+@противоположности|Какое слово противоположно слову «{k}»?
+groot=klein
+oud=jong
+warm=koud
+duur=goedkoop
+snel=langzaam
+sterk=zwak
+vroeg=laat
+licht=donker
+open=dicht
+hoog=laag
+vol=leeg
+nat=droog
+makkelijk=moeilijk
+rijk=arm
+schoon=vies
+links=rechts
+binnen=buiten
+@который час|Который час: «{k}»?
+half drie=2:30
+kwart over vier=4:15
+kwart voor zes=5:45
+vijf voor half negen=8:25
+vijf over half tien=9:35
+tien voor een=12:50
+tien over half een=12:40
+half een=12:30
+@числа|Какое это число: «{k}»?
+vijfentwintig=25=Сначала пять, потом двадцать.
+tweeënvijftig=52
+zevenendertig=37
+drieënzeventig=73
+achtenveertig=48
+vierentachtig=84
+negentien=19
+twaalf=12
+@провинции|Какой город — столица провинции {k}?
+Фрисландия=Леуварден
+Дренте=Ассен
+Оверэйссел=Зволле
+Гелдерланд=Арнем
+Северная Голландия=Харлем=А не Амстердам.
+Южная Голландия=Гаага
+Зеландия=Мидделбург
+Лимбург=Маастрихт
+Флеволанд=Лелистад=Город назван в честь инженера Корнелиса Лели.
+@провинции|В какой провинции находится {k}?
+Эйндховен=Северный Брабант
+Неймеген=Гелдерланд
+Делфт=Южная Голландия
+Лейден=Южная Голландия
+Алкмар=Северная Голландия
+Амерсфорт=Утрехт
+Апелдорн=Гелдерланд
+Энсхеде=Оверэйссел
+Девентер=Оверэйссел
+Флиссинген=Зеландия
+Венло=Лимбург
+Алмере=Флеволанд
+Эммен=Дренте
+Снек=Фрисландия
+Гитхорн, «голландская Венеция»=Оверэйссел
+Зандворт=Северная Голландия
+Вегел=Северный Брабант
+Рурмонд=Лимбург
+остров Тексел=Северная Голландия
+остров Терсхеллинг=Фрисландия
+@выражения|Что значит выражение «{k}»?
+het regent pijpenstelen=Льёт как из ведра=Дословно — «идёт дождь из чубуков».
+met de deur in huis vallen=Сразу перейти к делу=Дословно — «ввалиться в дом вместе с дверью».
+de kat uit de boom kijken=Выжидать, присматриваться=Дословно — «высматривать кошку с дерева».
+een appeltje voor de dorst=Запас на чёрный день=Дословно — «яблочко от жажды».
+nu komt de aap uit de mouw=Тайное стало явным=Дословно — «обезьяна вылезает из рукава».
+iets onder de knie hebben=Освоить что-то=Дословно — «иметь под коленом».
+de knoop doorhakken=Принять решение=Как разрубить гордиев узел.
+helaas pindakaas=Увы, не повезло=Дословно — «увы, арахисовая паста».
+twee vliegen in één klap=Два зайца одним выстрелом=У голландцев — две мухи одним ударом.
+in de wolken zijn=Быть на седьмом небе=Дословно — «быть в облаках».
+water bij de wijn doen=Пойти на уступки=Дословно — «подлить воды в вино».
+een kater hebben=Страдать похмельем=Дословно — «иметь кота».
+voor een appel en een ei=За бесценок=Дословно — «за яблоко и яйцо».
+met je neus in de boter vallen=Прийти в удачный момент=Дословно — «упасть носом в масло».
+de hond in de pot vinden=Опоздать к обеду=Дословно — «найти собаку в кастрюле».
+@фразы|Когда говорят «{k}»?
+Beterschap!=Желают выздоровления
+Welterusten!=Желают спокойной ночи
+Tot ziens!=Прощаются
+Sterkte!=Поддерживают в трудный момент
+Proost!=Поднимают бокалы
+Gezondheid!=Кто-то чихнул
+Pas op!=Предупреждают об опасности
+Werk ze!=Желают хорошо поработать
+Goede reis!=Провожают в дорогу
+Schiet op!=Торопят
+@фразы|Как понять фразу «{k}»?
+Ik heb honger=Я хочу есть
+Ik heb dorst=Я хочу пить
+Ik heb haast=Я спешу
+Ik heb het koud=Мне холодно
+Ik ben moe=Я устал
+Ik ben jarig=У меня день рождения
+Ik heb gelijk=Я прав
+Ik heb geen zin=Мне не хочется
+Het maakt niet uit=Это не важно
+Dat klopt=Это верно
+Hoe gaat het?=Как дела?
+Mag ik pinnen?=Можно заплатить картой?
+Wat is er aan de hand?=Что случилось?
+#! причастия
+Какая форма верна: «Ik heb …» от глагола «schrijven»?|geschreven|geschrijfd|geschrijven|geschreefd|Ik heb geschreven.
+Какая форма верна: «Ik heb …» от глагола «lezen»?|gelezen|geleesd|gelasen|gelozen|Ik heb gelezen.
+Какая форма верна: «Ik heb …» от глагола «spreken»?|gesproken|gespreekt|gespreken|gesprokt|Ik heb gesproken.
+Какая форма верна: «Ik heb …» от глагола «drinken»?|gedronken|gedrinkt|gedrinken|gedrankt|Ik heb gedronken.
+Какая форма верна: «Ik heb …» от глагола «zien»?|gezien|geziet|gezagen|gezied|Ik heb gezien.
+Какая форма верна: «Ik ben …» от глагола «komen»?|gekomen|gekoomd|gekwamen|gekomd|Ik ben gekomen.
+Какая форма верна: «Ik ben …» от глагола «gaan»?|gegaan|gegaat|gegingen|gegaand|Ik ben gegaan.
+Какая форма верна: «Ik heb …» от глагола «doen»?|gedaan|gedoed|gedoen|gedeed|Ik heb gedaan.
+Какая форма верна: «Ik heb …» от глагола «nemen»?|genomen|geneemd|genemen|genoomd|Ik heb genomen.
+Какая форма верна: «Ik heb …» от глагола «geven»?|gegeven|gegeefd|gegaven|gegoven|Ik heb gegeven.
+Какая форма верна: «Ik heb …» от глагола «vinden»?|gevonden|gevind|gevinden|gevondt|Ik heb gevonden.
+Какая форма верна: «Ik ben …» от глагола «beginnen»?|begonnen|gebegonnen|begind|gebegind|Ik ben begonnen.
+Какая форма верна: «Ik ben …» от глагола «zijn»?|geweest|gezijnd|gewaren|gebent|Ik ben geweest.
+Какая форма верна: «Ik heb …» от глагола «hebben»?|gehad|gehebt|gehebben|gehaden|Ik heb gehad.
+Какая форма верна: «Ik heb …» от глагола «kopen»?|gekocht|gekoopt|gekopen|gekoopd|Ik heb gekocht.
+Какая форма верна: «Ik heb …» от глагола «denken»?|gedacht|gedenkt|gedanken|gedoncht|Ik heb gedacht.
+Какая форма верна: «Ik heb …» от глагола «brengen»?|gebracht|gebrengd|gebrengen|gebrongen|Ik heb gebracht.
+Какая форма верна: «Ik heb …» от глагола «slapen»?|geslapen|geslaapt|gesliepen|geslaapd|Ik heb geslapen.
+Какая форма верна: «Ik heb …» от глагола «helpen»?|geholpen|gehelpt|gehielpen|gehelpen|Ik heb geholpen.
+Какая форма верна: «Ik heb …» от глагола «werken»?|gewerkt|gewerkd|gewerken|geworken|Ik heb gewerkt.
+Какая форма верна: «Ik heb …» от глагола «wonen»?|gewoond|gewoont|gewonen|gewoonen|Ik heb gewoond.
+Какая форма верна: «Ik heb …» от глагола «maken»?|gemaakt|gemaakd|gemaken|gemakt|Ik heb gemaakt.
+Какая форма верна: «Ik heb …» от глагола «fietsen»?|gefietst|gefietsd|gefietsen|gefietsed|Ik heb gefietst.
+Какая форма верна: «Ik heb …» от глагола «betalen»?|betaald|gebetaald|gebetalen|betalend|Ik heb betaald.
+Какая форма верна: «Ik heb …» от глагола «verkopen»?|verkocht|geverkocht|verkoopt|verkoopd|Ik heb verkocht.
+Какая форма верна: «Ik heb …» от глагола «vergeten»?|vergeten|gevergeten|vergeet|vergat|Ik heb vergeten.
+Какая форма верна: «Ik ben …» от глагола «opstaan»?|opgestaan|geopstaan|opgestaat|geopstaat|Ik ben opgestaan.
+Какая форма верна: «Ik heb …» от глагола «opbellen»?|opgebeld|geopbeld|opgebelt|opgebellen|Ik heb opgebeld.
+Какая форма верна: «Ik heb …» от глагола «uitnodigen»?|uitgenodigd|geuitnodigd|uitgenodigt|uitgenoden|Ik heb uitgenodigd.
+Какая форма верна: «Ik heb …» от глагола «zitten»?|gezeten|gezit|gezitten|gezaten|Ik heb gezeten.
+Какая форма верна: «Ik heb …» от глагола «zwemmen»?|gezwommen|gezwemd|gezwemmen|gezwammen|Ik heb gezwommen.
+Какая форма верна: «Ik heb …» от глагола «rijden»?|gereden|gerijd|gerijden|gerijdt|Ik heb gereden.
+Какая форма верна: «Ik ben …» от глагола «blijven»?|gebleven|geblijfd|geblijven|gebleefd|Ik ben gebleven.
+Какая форма верна: «Ik ben …» от глагола «worden»?|geworden|gewordt|gewerden|gewoord|Ik ben geworden.
+Какая форма верна: «Ik heb …» от глагола «kiezen»?|gekozen|gekiesd|gekiezen|gekoosd|Ik heb gekozen.
+Какая форма верна: «Ik heb …» от глагола «verliezen»?|verloren|geverloren|verliesd|geverliesd|Ik heb verloren.
+#! множественное число
+Как будет «kind» во множественном числе?|kinderen|kinds|kinden|kinders|
+Как будет «ei» во множественном числе?|eieren|eien|eis|eiers|
+Как будет «stad» во множественном числе?|steden|stadden|staden|stads|
+Как будет «schip» во множественном числе?|schepen|schippen|schips|schipen|
+Как будет «boek» во множественном числе?|boeken|boeks|boekeren|boekens|
+Как будет «auto» во множественном числе?|auto’s|autoen|autoos|autoën|
+Как будет «foto» во множественном числе?|foto’s|fotoen|fotoos|fotoën|
+Как будет «brief» во множественном числе?|brieven|briefen|briefs|brieffen|
+Как будет «glas» во множественном числе?|glazen|glassen|glasen|glas’s|
+Как будет «dag» во множественном числе?|dagen|daggen|dags|daagen|
+Как будет «kat» во множественном числе?|katten|katen|kats|kattens|
+Как будет «appel» во множественном числе?|appels|appellen|appelens|appeln|
+Как будет «meisje» во множественном числе?|meisjes|meisjen|meisjeren|meisjesen|
+Как будет «koe» во множественном числе?|koeien|koeën|koes|koeen|
+#! артикли
+Какое слово здесь с артиклем «het»?|boek|arm|zon|soep|Het boek, но de arm, de zon, de soep.
+Какое слово здесь с артиклем «het»?|kind|vis|wind|tuin|Het kind, но de vis, de wind, de tuin.
+Какое слово здесь с артиклем «het»?|meisje|straat|broek|nacht|Het meisje, но de straat, de broek, de nacht.
+Какое слово здесь с артиклем «het»?|water|wind|auto|boom|Het water, но de wind, de auto, de boom.
+Какое слово здесь с артиклем «het»?|brood|school|lepel|trui|Het brood, но de school, de lepel, de trui.
+Какое слово здесь с артиклем «het»?|raam|nacht|vork|keuken|Het raam, но de nacht, de vork, de keuken.
+Какое слово здесь с артиклем «het»?|bed|stad|hand|nacht|Het bed, но de stad, de hand, de nacht.
+Какое слово здесь с артиклем «het»?|dorp|fiets|week|sleutel|Het dorp, но de fiets, de week, de sleutel.
+Какое слово здесь с артиклем «het»?|eiland|maan|bloem|vork|Het eiland, но de maan, de bloem, de vork.
+Какое слово здесь с артиклем «het»?|paard|boom|kat|kerk|Het paard, но de boom, de kat, de kerk.
+Какое слово здесь с артиклем «het»?|schaap|arm|schoen|kerk|Het schaap, но de arm, de schoen, de kerk.
+Какое слово здесь с артиклем «het»?|varken|kerk|fiets|week|Het varken, но de kerk, de fiets, de week.
+Какое слово здесь с артиклем «het»?|feest|week|boom|appel|Het feest, но de week, de boom, de appel.
+Какое слово здесь с артиклем «het»?|jaar|melk|maand|keuken|Het jaar, но de melk, de maand, de keuken.
+Какое слово здесь с артиклем «het»?|weer|bakker|regen|week|Het weer, но de bakker, de regen, de week.
+Какое слово здесь с артиклем «het»?|geld|bloem|vis|maand|Het geld, но de bloem, de vis, de maand.
+Какое слово здесь с артиклем «het»?|werk|vork|kaas|straat|Het werk, но de vork, de kaas, de straat.
+Какое слово здесь с артиклем «het»?|nieuws|lepel|sleutel|boom|Het nieuws, но de lepel, de sleutel, de boom.
+Какое слово здесь с артиклем «het»?|strand|brug|zon|kat|Het strand, но de brug, de zon, de kat.
+Какое слово здесь с артиклем «het»?|station|koffie|kaas|mond|Het station, но de koffie, de kaas, de mond.
+Какое слово здесь с артиклем «de»?|neus|geld|glas|raam|De neus, но het geld, het glas, het raam.
+Какое слово здесь с артиклем «de»?|fiets|kind|eiland|boek|De fiets, но het kind, het eiland, het boek.
+Какое слово здесь с артиклем «de»?|mond|mes|varken|feest|De mond, но het mes, het varken, het feest.
+Какое слово здесь с артиклем «de»?|koffie|boek|nieuws|jaar|De koffie, но het boek, het nieuws, het jaar.
+Какое слово здесь с артиклем «de»?|kat|varken|feest|strand|De kat, но het varken, het feest, het strand.
+Какое слово здесь с артиклем «de»?|kaas|boek|weer|kind|De kaas, но het boek, het weer, het kind.
+Какое слово здесь с артиклем «de»?|soep|glas|raam|station|De soep, но het glas, het raam, het station.
+Какое слово здесь с артиклем «de»?|arm|bed|water|oog|De arm, но het bed, het water, het oog.
+Какое слово здесь с артиклем «de»?|trui|dorp|weer|varken|De trui, но het dorp, het weer, het varken.
+Какое слово здесь с артиклем «de»?|melk|werk|varken|eiland|De melk, но het werk, het varken, het eiland.
+Какое слово здесь с артиклем «de»?|bloem|oog|weer|water|De bloem, но het oog, het weer, het water.
+Какое слово здесь с артиклем «de»?|hand|strand|mes|oog|De hand, но het strand, het mes, het oog.
+#! грамматика
+Какой предлог пропущен: «Ik wacht … de bus»?|op|voor|aan|tot|Wachten op — ждать кого-то или что-то.
+Какой предлог пропущен: «Ik denk … jou»?|aan|op|over|van|Denken aan — думать о ком-то.
+Какой предлог пропущен: «Ik luister … muziek»?|naar|op|aan|tot|Luisteren naar.
+Какой предлог пропущен: «Ik kijk … de televisie»?|naar|aan|voor|met|Kijken naar.
+Какой предлог пропущен: «Ik houd … jou»?|van|aan|met|op|Houden van — любить.
+Какой предлог пропущен: «Zij is bang … spinnen»?|voor|van|aan|met|Bang zijn voor — бояться.
+Какой предлог пропущен: «Wij gaan … de fiets»?|op|met|aan|in|С артиклем говорят op de fiets, но met de trein.
+Какой предлог пропущен: «Ik kom … Rusland»?|uit|van|naar|bij|Komen uit — быть родом из.
+Какая форма верна: «Morgen … ik naar Utrecht»?|ga|gaan|gaat|gegaan|Глагол стоит на втором месте.
+Какая форма верна: «Hij … in Veghel»?|woont|woon|wonen|wonend|Hij — глагол с окончанием -t.
+Какая форма верна: «… jij koffie?»|Drink|Drinkt|Drinken|Dronken|Перед jij окончание -t пропадает.
+Какая форма верна: «een … huis» (большой)?|groot|grote|groote|groten|С een и het-словом прилагательное без -e.
+Какая форма верна: «een … auto» (красный)?|rode|rood|roode|roden|С de-словом нужно окончание -e.
+Какая форма верна: «Dit huis is … dan dat huis»?|groter|groot|grootst|meer groot|Сравнение: groot — groter — grootst.
+Как будет сравнительная степень от «goed»?|beter|goeder|meer goed|best|Goed — beter — best.
+Как будет сравнительная степень от «veel»?|meer|veler|meest|veeler|Veel — meer — meest.
+Как будет сравнительная степень от «weinig»?|minder|weiniger|minst|kleiner|Weinig — minder — minst.
+Где порядок слов верный?|Ik kan morgen komen|Ik kan komen morgen|Ik morgen kan komen|Kan ik morgen komen niet|Инфинитив уходит в конец.
+Где порядок слов верный после «omdat»?|omdat ik ziek ben|omdat ik ben ziek|omdat ben ik ziek|omdat ziek ik ben|В придаточном глагол стоит в конце.
+Что пропущено: «Ik heb … tijd» (нет времени)?|geen|niet|nee|niets|Перед существительным без артикля — geen.
+Что пропущено: «Ik kom vandaag …» (не приду)?|niet|geen|nee|niets|Глагол отрицают словом niet.
+Какая форма прошедшего времени от «ik ga»?|ik ging|ik gaande|ik gaade|ik gong|Gaan — ging — gegaan.
+Какая форма прошедшего времени от «ik ben»?|ik was|ik waren|ik bende|ik geweest|Во множественном числе — waren.
+Какая форма прошедшего времени от «ik heb»?|ik had|ik hebde|ik hadden|ik gehad|Во множественном числе — hadden.
+Какая уменьшительная форма верна для «boom»?|boompje|boomtje|boomje|boometje|После долгого гласного и m — окончание -pje.
+#! ложные друзья
+Что значит «bellen»?|Звонить|Бледнеть|Лаять|Стирать|Отсюда и belletje — звоночек.
+Что значит «monster», кроме чудовища?|Образец|Монастырь|Мастер|Монитор|Например, проба товара или анализа.
+Что значит «magazijn»?|Склад|Магазин|Журнал|Витрина|А магазин — это winkel.
+Что значит «tegenover»?|Напротив|Наверху|Позади|Недавно|Tegenover het station — напротив вокзала.
+Что значит «aardig»?|Милый, приятный|Земляной|Ужасный|Сердитый|Хотя aarde — это земля.
+Что значит «familie»?|Семья, родня|Фамилия|Знакомый|Имя|А фамилия — achternaam.
+Что значит «kachel»?|Печка, обогреватель|Качели|Кашель|Калач|А качели — schommel.
+Что значит «stoel»?|Стул|Стол|Стойло|Ступень|А стол — tafel.
+Что значит «tas»?|Сумка|Таз|Чаша|Тесто|В Бельгии tas — ещё и чашка.
+Что значит «doof»?|Глухой|Глупый|Пустой|Дохлый|А немецкое doof — «глупый».
+Что значит «bank», кроме финансового учреждения?|Диван или скамейка|Банка|Барабан|Берег|А стеклянная банка — pot.
+#! праздники и обычаи
+На чём Синтерклаас приплывает в Нидерланды?|На пароходе|На парусной лодке|На подводной лодке|На плоту|По традиции, он прибывает из Испании.
+Из какой страны приплывает Синтерклаас?|Из Испании|Из Португалии|Из Италии|Из Турции|Хотя настоящий святой Николай жил на территории нынешней Турции.
+Куда дети кладут подарок для лошади Синтерклааса?|В башмак|В чулок|Под подушку|На окно|Обычно морковку, а наутро находят там сладости.
+Какие сладости разбрасывают на Синтерклаас?|Pepernoten|Oliebollen|Drop|Hagelslag|Это маленькое пряное печенье.
+Какую съедобную букву дарят на Синтерклаас?|Из шоколада|Из марципана|Из карамели|Из теста|Обычно это первая буква имени.
+Чем голландцы посыпают хлеб с маслом на завтрак?|Шоколадную посыпку|Мёд с перцем|Халву|Взбитые сливки|Она называется hagelslag — «град».
+Что такое «drop»?|Лакричные конфеты|Капли от кашля|Мятный чай|Солёные орешки|Бывает и сладким, и очень солёным.
+Как принято есть сырую сельдь haring?|С луком|С вареньем|С шоколадом|С майонезом и рисом|Кто-то держит её за хвост и запрокидывает голову.
+Что такое «kroket»?|Жареный рулетик с начинкой|Игра с молотками|Сорт сыра|Вязаная кофта|В некоторых закусочных его берут из автомата в стене.
+Что такое «stamppot»?|Пюре с овощами|Рыбный суп|Горшок для цветов|Яблочный пирог|Часто с капустой и копчёной колбасой.
+Какой суп варят в холода и едят густым?|Гороховый|Томатный|Луковый|Грибной|Он называется snert или erwtensoep.
+Что такое «vla»?|Молочный десерт|Вяленая рыба|Флаг|Пирожок с мясом|Похож на жидкий пудинг, продаётся в пакетах.
+Чем празднуют рождение ребёнка?|Сухариками с анисовой посыпкой|Блинами|Селёдкой|Пряниками|Beschuit met muisjes: розовые, голубые или белые «мышки».
+Что вывешивают на доме, когда школьник сдал выпускные экзамены?|Флаг и рюкзак|Башмаки|Воздушного змея|Гирлянду|Рюкзак больше не нужен.
+Что отмечают 5 мая?|День освобождения|День короля|День труда|День матери|А 4 мая вспоминают погибших.
+Во сколько 4 мая вся страна замолкает на две минуты?|В 20:00|В 12:00|В 18:00|В 9:00|Это национальный день памяти.
+Что люди продают на улицах в День короля?|Старые вещи|Тюльпаны королевы|Лотерейные билеты|Селёдку|Свободный рынок называется vrijmarkt.
+Что делают смельчаки на пляже Схевенингена 1 января?|Купаются в море|Запускают змеев|Жгут ёлки|Играют в футбол|Новогоднее купание — nieuwjaarsduik.
+Где карнавал празднуют больше всего?|На юге, в Брабанте и Лимбурге|На севере, во Фрисландии|В Зеландии|На острове Тексел|Юг страны исторически католический.
+Какое приветствие кричат на карнавале?|Alaaf|Hatsjoe|Hoera|Ahoi|Особенно в Лимбурге и части Брабанта.
+Какой торт с кремом и розовой глазурью едят голландцы?|Tompouce|Bossche bol|Appeltaart|Speculaas|Ко Дню короля глазурь делают оранжевой.
+Какое пирожное — гордость Ден-Боса?|Bossche bol|Tompouce|Stroopwafel|Poffertjes|Большой шар со сливками в шоколаде.
+Что такое «poffertjes»?|Маленькие пышные блинчики|Вафли|Орешки|Конфеты|Их едят с маслом и сахарной пудрой.
+#! история и культура
+Кто открыл микробов, глядя в самодельные линзы?|Антони ван Левенгук|Христиан Гюйгенс|Эразм|Гуго Гроций|Он торговал тканями в Делфте.
+Кто изобрёл маятниковые часы?|Христиан Гюйгенс|Антони ван Левенгук|Симон Стевин|Абель Тасман|Он же разгадал кольца Сатурна.
+Какой голландец открыл для европейцев Новую Зеландию?|Абель Тасман|Виллем Баренц|Генри Гудзон|Питер Стёйвесант|Это было в 1642 году.
+В честь какого голландца названо море у Мурманска?|Виллема Баренца|Абеля Тасмана|Якоба Роггевена|Михила де Рёйтера|Он зазимовал на Новой Земле в 1596–1597 годах.
+Как раньше назывался Нью-Йорк?|Новый Амстердам|Новый Роттердам|Новая Гаага|Новый Утрехт|Название сменили англичане в 1664 году.
+Какой русский царь учился строить корабли в Нидерландах?|Пётр I|Алексей Михайлович|Александр I|Павел I|Его домик в Зандаме сохранился.
+В каком городе Анна Франк вела дневник?|В Амстердаме|В Гааге|В Роттердаме|В Харлеме|Убежище было в доме на Принсенграхт.
+Какой цветок в XVII веке стоил дороже дома?|Тюльпан|Роза|Гвоздика|Орхидея|Тюльпаномания рухнула в феврале 1637 года.
+Из какой страны тюльпаны попали в Нидерланды?|Из Османской империи|Из Китая|Из Индии|Из Мексики|Это было в XVI веке.
+Как называется знаменитый весенний парк тюльпанов?|Кёкенхоф|Вондел-парк|Бинненхоф|Мадюродам|Название значит «кухонный двор».
+Что можно увидеть в Мадюродаме?|Нидерланды в миниатюре|Аквариум|Старые самолёты|Восковые фигуры|Парк находится в Гааге.
+Чем знаменит Киндердейк?|Ветряными мельницами|Сырным рынком|Замком|Маяком|19 мельниц в списке Всемирного наследия.
+Чем знаменит город Делфт?|Бело-синей керамикой|Хрусталём|Часами|Кружевом|Подражали китайскому фарфору.
+Что делают по пятницам на площади в Алкмаре?|Торгуют сыром|Продают лошадей|Запускают шары|Гоняют на лодках|Сырный рынок работает с весны до осени.
+Какая компания родилась в Эйндховене в 1891 году?|Philips|Shell|Heineken|Unilever|Начинали с лампочек.
+Как называется футбольный клуб Эйндховена?|PSV|Ajax|Feyenoord|AZ|P — это Philips.
+Из какого города клуб «Аякс»?|Амстердам|Роттердам|Утрехт|Эйндховен|Он назван в честь героя Троянской войны.
+Из какого города клуб «Фейеноорд»?|Роттердам|Амстердам|Гаага|Арнем|Это название района на юге города.
+Под каким номером играл Йохан Кройф?|14|10|9|7|В «Аяксе» этот номер вывели из обращения.
+В каком виде спорта голландцы собрали больше всего олимпийских медалей?|Конькобежный спорт|Плавание|Дзюдо|Теннис|Лёд, каналы и длинные традиции.
+Кто нарисовал «Едоков картофеля»?|Винсент Ван Гог|Рембрандт|Ян Стен|Питер Брейгель|Он писал её в брабантском Нюэнене.
+Кто писал картины из прямых линий и красных, синих, жёлтых квадратов?|Пит Мондриан|Карел Аппел|Мауриц Эшер|Ван Гог|Он родился в Амерсфорте.
+Кто рисовал невозможные лестницы и птиц, превращающихся в рыб?|Мауриц Эшер|Пит Мондриан|Иероним Босх|Карел Аппел|Его музей — в Гааге.
+Кто написал «Молочницу»?|Ян Вермеер|Рембрандт|Франс Халс|Ян Стен|Она висит в Рейксмузеуме.
+Кто написал «Сад земных наслаждений»?|Иероним Босх|Питер Брейгель|Ян ван Эйк|Лукас ван Лейден|Картина хранится в Мадриде.
+Кто нарисовал зайчиху Миффи?|Дик Брюна|Мауриц Эшер|Тоон Хермансе|Анни Шмидт|По-нидерландски её зовут Nijntje.
+Кто сочинил истории про Йипа и Яннеке?|Анни М. Г. Шмидт|Дик Брюна|Астрид Линдгрен|Хелла Хаассе|Рисунки-силуэты сделала Фип Вестендорп.
+Как звали королеву, правившую до Виллема-Александра?|Беатрикс|Юлиана|Вильгельмина|Максима|Она отреклась 30 апреля 2013 года.
+Из какой страны родом королева Максима?|Из Аргентины|Из Испании|Из Бельгии|Из Швеции|Она родилась в Буэнос-Айресе.
+Какие цвета на флаге Нидерландов сверху вниз?|Красный, белый, синий|Синий, белый, красный|Белый, синий, красный|Красный, синий, белый|Раньше верхняя полоса была оранжевой.
+На каком море стоит Схевенинген?|На Северном|На Балтийском|На Ирландском|На Ваттовом|Это район Гааги.
+Какой остров самый большой среди Ваттовых в Нидерландах?|Тексел|Терсхеллинг|Амеланд|Влиланд|Там почти столько же овец, сколько людей.
+Какой второй официальный язык есть в Нидерландах, в провинции на севере?|Фризский|Немецкий|Датский|Люксембургский|Он ближе к английскому, чем кажется.
+С какими странами граничат Нидерланды в Европе?|С Бельгией и Германией|С Бельгией и Францией|С Германией и Данией|С Люксембургом и Бельгией|А на острове Сен-Мартен — ещё и с Францией.
+Где находится самая высокая точка европейской части страны?|В Лимбурге|В Дренте|В Гелдерланде|В Утрехте|Холм Валсерберг, 322 метра.
+Как называется главный аэропорт страны?|Схипхол|Эйндховен|Зестинховен|Бек|Он стоит на дне осушенного озера.
+Как называется электронная карта для проезда, введённая в 2000-х?|OV-chipkaart|DigiD|Bonuskaart|Strippenkaart|Strippenkaart — бумажная, её она и сменила.
+Что такое DigiD?|Вход на госсайты|Проездной|Банковская карта|Телеканал|С ним заходят и в налоговую, и к медицинской страховке.
+Какой договор подписали в 1992 году в Маастрихте?|О Европейском союзе|О мире с Испанией|О разделе Бельгии|О границе с Германией|Он открыл дорогу к евро.
+Какой суд ООН заседает во Дворце мира в Гааге?|Международный суд|Верховный суд|Суд по правам человека|Арбитраж ФИФА|Суд по правам человека — в Страсбурге.
+Что такое «polder»?|Осушенный участок земли|Ветряная мельница|Рыбацкая лодка|Старый город|Он лежит ниже окружающей воды.
+Что такое «Prinsjesdag»?|День тронной речи|День рождения принцессы|День влюблённых|Праздник тюльпанов|Третий вторник сентября.
+Как называют деревянные башмаки?|Klompen|Pantoffels|Laarzen|Sokken|Laarzen — сапоги, pantoffels — тапочки.
+Какая улица дороже всех в голландской «Монополии»?|Kalverstraat|Leidsestraat|Coolsingel|Neude|Это торговая улица Амстердама.
+Что означает слово «Nederland»?|Нижняя земля|Новая земля|Земля воды|Северная страна|Отсюда и английское Netherlands.
