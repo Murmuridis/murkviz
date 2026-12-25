@@ -32,7 +32,7 @@ jobs:
           target: android-tv
           arch: x86
           profile: tv_1080p
-          disable-animations: true
+          disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: bash ci/emu_test.sh
       - name: Снимки в ветку emu-out
