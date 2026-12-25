@@ -40,6 +40,15 @@ for n in $(seq 1 23); do
 done
 sleep 2; say "конец: $(get phase) (ждём final)"
 shot 07_final 2
+# морской бой: расстановка, несколько выстрелов, выход через паузу
+key DPAD_CENTER DPAD_UP; say "морской бой выбран: $(get seaMode) (ждём True)"; shot 09_sea 1
+key DPAD_CENTER; say "расстановка: $(get phase) (ждём seaPlace)"
+F=0040,0230,4230,0420,3420,6420,0610,2610,4610,6610
+ST=$(get step); for p in aaaaaaaaaaaa bbbbbbbbbbbb; do curl -s -X POST "$B/api/fleet?id=$p&f=$F&ready=1&step=$ST"; done
+say "бой: $(get phase) (ждём seaFire)"
+for c in 0 1 60 99 2 98; do ST=$(get step); for p in aaaaaaaaaaaa bbbbbbbbbbbb; do curl -s -X POST "$B/api/fire?id=$p&c=$c&step=$ST"; done; sleep 1.8; [ "$(get phase)" = seaSunk ] && shot 11_sunk 0.5 && sleep 4; done
+shot 10_battle 1
+key BACK DPAD_DOWN DPAD_CENTER; say "после паузы и выхода: $(get phase) (ждём lobby)"; key DPAD_DOWN
 key HOME; sleep 2; adb shell am start -n nl.mikem.murkviz/.MainActivity; shot 08_back 3
 key BACK; sleep 2; say "процесс на экране после «Назад»: $(adb shell dumpsys activity activities | grep -c 'mResumedActivity.*murkviz') (ждём 0)"
 kill $POLL

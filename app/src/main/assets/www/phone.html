@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c2a27">
-<title>МурКвиз</title><link rel="stylesheet" href="base.css">
+<title>МурКвиз</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="sea.css">
 <style>
 body{min-height:100dvh;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));font-size:18px;touch-action:manipulation}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:32px;color:var(--dim)}
@@ -19,6 +19,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 #err{color:#ffb3a8;min-height:24px;text-align:center}
 </style>
 <header id="head" hidden><b id="nm"></b><span id="sc"></span></header><div id="bar" hidden><u></u></div><main id="main"></main>
+<script src="sea.js"></script><script src="sea-phone.js"></script>
 <script>
 const $=s=>document.querySelector(s),main=$('#main'),L='АБВГ';let S,got=0,key='',lost=false,sent=-1,wake;
 const mem={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -34,13 +35,14 @@ function join(){main.className='mid';main.append(el('h1','','МурКвиз'),el
  ['Бася','Мурочка'].forEach(n=>{const b=el('button','',n);b.type='button';b.onclick=()=>go(n);q.append(b)});
  f.onsubmit=x=>{x.preventDefault();go(i.value)};f.append(q,i,el('button','go','Играть'),e);main.append(f)}
 function render(){const me=S.players.find(p=>p.me);
+ if(!lost&&Sea.on(S)){key='sea';$('#head').hidden=$('#bar').hidden=true;return Sea.render()}Sea.hide();
  const k=[lost,!!me,S.phase,S.step,S.paused,me&&me.mine,S.phase=='lobby'?S.players.length:0].join();if(k==key)return;key=k;
  $('#head').hidden=!me;$('#bar').hidden=!me||S.phase!='question'||lost;if(me){$('#nm').textContent=me.name;$('#sc').textContent=S.phase=='lobby'?'':mand(me.score)}
  main.textContent='';main.className='';
  if(lost)return say('Нет связи','Проверьте, что телефон в домашнем Wi-Fi, а МурКвиз открыт на телевизоре.');
  if(!me)return join();
  if(S.paused)return say('Пауза','Продолжить можно пультом.');
- if(S.phase=='lobby'){say('Вы в игре',S.players.length>1?'Все готовы?':'Ждём второго игрока. Можно начать и одному.','Начать');const x=el('button','dim','Сменить имя');x.onclick=()=>post('leave');main.append(x);return}
+ if(S.phase=='lobby'){say('Вы в игре',S.players.length>1?'Все готовы?':'Ждём второго игрока. Можно начать и одному.','Начать');const sb=el('button','a','Морской бой на двоих');sb.style.cssText='flex:none;justify-content:center';sb.onclick=()=>post('mode',{m:'sea'});main.append(sb);const x=el('button','dim','Сменить имя');x.onclick=()=>post('leave');main.append(x);return}
  if(S.phase=='intro')return say(S.rounds[S.round],S.last?'Последний раунд: мандарины вдвойне!':'Приготовьтесь');
  if(S.phase=='roundEnd')return say(mand(me.score),'Раунд окончен','Дальше');
  if(S.phase=='final'){const t=Math.max(...S.players.map(p=>p.score)),w=S.players.filter(p=>p.score==t);return say(S.players.length>1&&t&&me.score==t?(w.length>1?'Ничья!':'Победа!'):mand(me.score),'Верных ответов: '+me.right+' из '+S.perRound*S.rounds.length,'Сыграть ещё')}

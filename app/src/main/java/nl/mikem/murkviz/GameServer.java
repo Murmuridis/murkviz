@@ -43,7 +43,7 @@ public class GameServer {
     static class Question { int id; String text, fact, theme, topic, media; String[] answers; }
     static class Round { String name; boolean on = true; List<Question> all = new ArrayList<>(); }
     static class Player {
-        String id, name; int score, gained, answer = -1, right; long answeredAt, lastSeen; int polls;
+        String id, name; int score, gained, answer = -1, right, wins; long answeredAt, lastSeen; int polls;
         boolean online(long now) { return polls > 0 || now - lastSeen < 6000; }
     }
 
@@ -71,6 +71,13 @@ public class GameServer {
     private long version = 1;
     private String onlineKey = "";
 
+    // морской бой
+    static final long SUNK_MS = 4500;
+    private long shotMs = 1000;       // карандаш обводит клетку, потом видно, попал или нет
+    private boolean seaMode;          // что выбрано на первом экране
+    private SeaBattle sea;
+    private Player lastLoser;         // проигравший начинает следующую партию
+
     public GameServer(Assets assets, File dir) throws IOException {
         this.assets = assets;
         this.usedFile = new File(dir, "used.txt");
@@ -79,6 +86,7 @@ public class GameServer {
     }
 
     public void setQuestionMs(long ms) { questionMs = ms; }
+    public void setShotMs(long ms) { shotMs = ms; }
     public int port() { return port; }
 
     // ---------- запуск ----------
@@ -275,7 +283,7 @@ public class GameServer {
     /** Следующий шаг: по таймеру, кнопке OK или кнопке на телефоне. */
     private void advance() {
         switch (phase) {
-            case "lobby": if (!players.isEmpty() && !chosen().isEmpty()) newGame(); break;
+            case "lobby": if (seaMode) newBattle(); else if (!players.isEmpty() && !chosen().isEmpty()) newGame(); break;
             case "intro": ask(); break;
             case "question": reveal(); break;
             case "reveal":
@@ -285,18 +293,43 @@ public class GameServer {
                 break;
             case "roundEnd": round++; index = 0; phase("intro", INTRO_MS); break;
             case "final": toLobby(); break;
+            case "seaShot":
+                if (sea.resolve() == SeaBattle.SUNK) phase("seaSunk", SUNK_MS); else phase("seaFire", 0);
+                break;
+            case "seaSunk":
+                if (sea.over()) {
+                    sea.sides[sea.turn].p.wins++;
+                    lastLoser = sea.sides[1 - sea.turn].p;
+                    phase("seaWin", 0);
+                } else phase("seaFire", 0);
+                break;
+            case "seaWin": if (!newBattle()) toLobby(); break;
             default: break;
         }
     }
 
+    /** Морской бой начинают первые двое, кто на связи. */
+    private boolean newBattle() {
+        List<Player> two = new ArrayList<>();
+        // реванш играют те же двое, даже если подключился кто-то ещё
+        if (phase.equals("seaWin")) for (SeaBattle.Side d : sea.sides) if (d.p.online(now())) two.add(d.p);
+        for (Player p : players.values()) if (two.size() < 2 && p.online(now()) && !two.contains(p)) two.add(p);
+        if (two.size() < 2) return false;
+        int first = two.contains(lastLoser) ? two.indexOf(lastLoser) : rnd.nextInt(2);
+        sea = new SeaBattle(two.get(0), two.get(1), first);
+        phase("seaPlace", 0);
+        return true;
+    }
+
     private void toLobby() {
         pausedLeft = -1;
+        sea = null;
         for (Player p : players.values()) { p.score = 0; p.answer = -1; p.gained = 0; }
         phase("lobby", 0);
     }
 
     public synchronized void pause(boolean on) {
-        if (on && pausedLeft < 0 && !phase.equals("lobby") && !phase.equals("final")) {
+        if (on && pausedLeft < 0 && !phase.equals("lobby") && !phase.equals("final") && !phase.equals("seaWin")) {
             pausedLeft = deadline > 0 ? Math.max(0, deadline - now()) : 0;
             changed();
         } else if (!on && pausedLeft >= 0) {
@@ -346,12 +379,36 @@ public class GameServer {
                 }
                 return "{\"ok\":true}";
             case "/api/leave":
-                if (me != null) { players.remove(me.id); changed(); }
+                if (me != null && (sea == null || sea.sideOf(me) < 0)) { players.remove(me.id); changed(); }
                 return "{\"ok\":true}";
             case "/api/next":
                 // step защищает от двойного нажатия; вопрос с телефона не пропустить
                 if ((local || me != null) && pausedLeft < 0 && String.valueOf(step).equals(q.get("step"))
-                        && !(phase.equals("question")) && (local || !phase.equals("intro"))) advance();
+                        && !(phase.equals("question")) && (local || !phase.equals("intro"))
+                        && !phase.equals("seaPlace") && !phase.equals("seaFire") && !phase.equals("seaShot")
+                        && (local || !phase.equals("seaSunk"))) advance();
+                return "{\"ok\":true}";
+            case "/api/mode":
+                if ((local || me != null) && phase.equals("lobby")) { seaMode = "sea".equals(q.get("m")); changed(); }
+                return "{\"ok\":true}";
+            case "/api/fleet": {
+                int i = sea == null ? -1 : sea.sideOf(me);
+                if (i < 0 || pausedLeft >= 0 || !phase.equals("seaPlace") || !String.valueOf(step).equals(q.get("step"))) return "{\"ok\":false}";
+                if (!sea.place(i, q.getOrDefault("f", ""), "1".equals(q.get("ready")))) return "{\"ok\":false}";
+                if (sea.allReady()) phase("seaFire", 0); else changed();
+                return "{\"ok\":true}";
+            }
+            case "/api/fire": {
+                int i = sea == null ? -1 : sea.sideOf(me);
+                String c = q.getOrDefault("c", "");
+                if (i < 0 || pausedLeft >= 0 || !phase.equals("seaFire") || !String.valueOf(step).equals(q.get("step"))
+                        || !c.matches("\\d{1,2}") || !sea.canFire(i, Integer.parseInt(c))) return "{\"ok\":false}";
+                sea.aim = Integer.parseInt(c);
+                phase("seaShot", shotMs);
+                return "{\"ok\":true}";
+            }
+            case "/api/enough":
+                if (me != null && phase.equals("seaWin")) toLobby();
                 return "{\"ok\":true}";
             case "/api/length":
                 if (local && phase.equals("lobby")) { single = !"3".equals(q.get("n")); changed(); }
@@ -409,6 +466,8 @@ public class GameServer {
                 s.append(i > 0 ? "," : "").append("{\"name\":").append(str(rounds.get(i).name)).append(",\"on\":").append(rounds.get(i).on).append('}');
             s.append(']');
         }
+        s.append(",\"seaMode\":").append(seaMode);
+        if (sea != null) s.append(",\"sea\":").append(sea.json(sea.sideOf(players.get(id)), now, phase.equals("seaPlace")));
         String ip = address();
         s.append(",\"url\":").append(str(ip == null ? "" : "http://" + ip + ":" + port));
         if (asking) {
