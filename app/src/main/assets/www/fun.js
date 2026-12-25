@@ -111,11 +111,11 @@ const Fun=(()=>{
   if(!(S.phase=='seaShot'))clear();if(mode=='off'||S.phase=='question')return;
   later(()=>{if(isSea)return sea(S,was);
    if(S.phase=='lobby')return lobby();
-   if(S.phase=='reveal'){const won=S.players.filter(p=>p.gained),ans=S.players.filter(p=>p.answer>=0);return reveal(won.length>1&&won.length==S.players.length?'both':won.length?'one':ans.length?'bad':'none',one(won.map(p=>p.name).concat(won.length?[]:['']))) }
+   if(S.phase=='reveal'){const won=S.players.filter(p=>S.unit?p.answer==0:p.gained),ans=S.players.filter(p=>p.answer>=0);return reveal(won.length>1&&won.length==S.players.length?'both':won.length?'one':ans.length?'bad':'none',one(won.map(p=>p.name).concat(won.length?[]:['']))) }
    if(['intro','roundEnd','final'].includes(S.phase))show(S.phase)},isSea?20:350)}
  const setMode=()=>{mode=MODES[(MODES.indexOf(mode)+1)%3];put('funMode',mode);if(A&&mode!='full')A.stop();if(mode=='off')clear();return mode};
  const label=()=>'Сценки: '+{full:'со звуком',quiet:'без звука',off:'выключены'}[mode];
  /* телефон: герой с репликой рядом с текстом */
- function mini(k,sad,big){const w=div('mini-fun'+(big?' big':'')+(document.body.classList.contains('sea')?' ink':'')),who=cast(),a=actor(who,sad&&Math.random()<.5?'no':accFor(),bag(sad?'sad':'happy',(sad?SAD:HAPPY).filter(x=>!/faint|flip/.test(x))),sad);w.append(a);if(k){const s=say(line(k,who),{},'l');s.style.setProperty('--ox','0%');w.append(s)}anim(a.en,EN[one(['pop','grow','turn','flat','peek'])][2],{duration:700});return w}
+ function mini(k,sad,big){const w=div('mini-fun'+(big?' big':'')+(document.body.classList.contains('sea')?' ink':'')),who=cast(),a=actor(who,sad&&Math.random()<.5?'no':accFor(),bag(sad?'sad':'happy',(sad?SAD:HAPPY).filter(x=>!/faint|flip/.test(x))),sad);w.append(a);if(k){let t=line(k,who);while(!big&&/\S{12,}/.test(t))t=line(k,who);const s=say(t,{},'l');s.style.setProperty('--ox','0%');w.append(s)}anim(a.en,EN[one(['pop','grow','turn','flat','peek'])][2],{duration:700});return w}
  return {tv,mini,setMode,label,clear,bag,stats:()=>({cast:X.names.length,acc:X.acc.length,en:Object.keys(EN).length,happy:HAPPY.length,sad:SAD.length,veh:Object.keys(X.V).length,bits:Object.keys(BITS).length,eff:Object.keys(EFFECT).length,fx:A?Object.keys(A.F).length:0,tunes:TUNES.length+LOWS.length,lines:Object.values(L).reduce((a,b)=>a+b.length,0)+X.names.length*3}),_:{BIG,parade,flyby,solo,EN,HAPPY,SAD,box:()=>box}};
 })();

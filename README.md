@@ -8,7 +8,7 @@
 - `questions/` — вопросы; `python3 questions/build.py` собирает из них `questions.txt`
 - `ci/build_apk.sh` — сборка APK без Gradle
 - `fun-cast.js` (герои), `fun-sound.js` (звуки), `fun-lines.js` (реплики), `fun.js`, `fun.css` — смешные сценки в обеих играх; выключатель в паузе
-- `test/fun.py` — проверка сценок; `test/play.py`, `test/sea.py` — проверка целых партий викторины и морского боя в браузере
+- `test/fun.py` — проверка сценок; `test/num.py` — раунд «Кто ближе»; `test/play.py`, `test/sea.py` — проверка целых партий викторины и морского боя в браузере
 
 Обновление из приложения: `Updater` сверяет номер сборки с `version.json` из релиза `latest`, скачивает APK, проверяет SHA-256 и отдаёт системному установщику. Текст «что нового» — в `ci/notes.txt`.
 

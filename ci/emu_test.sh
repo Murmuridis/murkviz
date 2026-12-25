@@ -45,11 +45,11 @@ key DPAD_UP DPAD_CENTER; shot 05_intro 1
 say "после OK: $(get phase)"
 for n in $(seq 1 23); do
   for i in $(seq 1 40); do [ "$(get phase)" = question ] && break; sleep 0.3; done
-  K=$(curl -s "$B/api/state?v=0" | python3 -c "import json,sys;s=json.load(sys.stdin);print('mel' if 'mel' in s else 'img' if 'img' in s else 'text')")
+  K=$(curl -s "$B/api/state?v=0" | python3 -c "import json,sys;s=json.load(sys.stdin);print('num' if 'unit' in s else 'mel' if 'mel' in s else 'img' if 'img' in s else 'text')")
   [ -f $OUT/q_$K.png ] || shot q_$K 1.5
   if [ $n = 3 ]; then key BACK; say "пауза: $(get paused) (ждём True)"; shot 06_pause 1; key DPAD_CENTER; say "пауза: $(get paused) (ждём False)"; fi
   ST=$(get step)
-  curl -s -X POST "$B/api/answer?id=aaaaaaaaaaaa&a=0&step=$ST"; curl -s -X POST "$B/api/answer?id=bbbbbbbbbbbb&a=1&step=$ST"
+  curl -s -X POST "$B/api/answer?id=aaaaaaaaaaaa&a=0&n=100&step=$ST"; curl -s -X POST "$B/api/answer?id=bbbbbbbbbbbb&a=1&n=1900&step=$ST"
   for i in $(seq 1 20); do [ "$(get phase)" = reveal ] && break; sleep 0.2; done
   [ -f $OUT/r_$K.png ] || shot r_$K 1
   adb shell input keyevent KEYCODE_DPAD_CENTER

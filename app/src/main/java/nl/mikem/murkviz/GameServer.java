@@ -40,10 +40,11 @@ public class GameServer {
     static final int MAX_PLAYERS = 6;
     static final long INTRO_MS = 5000, REVEAL_MS = 12000, ROUND_END_MS = 15000;
 
-    static class Question { int id; String text, fact, theme, topic, media; String[] answers; }
+    static class Question { int id; String text, fact, theme, topic, media, unit = ""; String[] answers;
+        boolean num() { return media.equals("num"); } }
     static class Round { String name; boolean on = true; List<Question> all = new ArrayList<>(); }
     static class Player {
-        String id, name; int score, gained, answer = -1, right, wins; long answeredAt, lastSeen; int polls;
+        String id, name; int score, gained, answer = -1, right, wins; long num, answeredAt, lastSeen; int polls;
         boolean online(long now) { return polls > 0 || now - lastSeen < 6000; }
     }
 
@@ -247,7 +248,8 @@ public class GameServer {
     private void ask() {
         Question q = game.get(round).get(index);
         List<Integer> order = new ArrayList<>();
-        shown = new String[q.answers.length];
+        shown = new String[q.num() ? 0 : q.answers.length];
+        if (q.num()) correct = 0;
         for (int i = 0; i < shown.length; i++) order.add(i);
         // «Правда» всегда слева, остальные ответы перемешиваем
         if (q.answers[0].equals("Выдумка")) Collections.reverse(order);
@@ -259,10 +261,40 @@ public class GameServer {
         for (Player p : players.values()) { p.answer = -1; p.gained = 0; }
         used.add(q.id);
         saveUsed();
-        phase("question", questionMs);
+        phase("question", time());
+    }
+
+    private Question current() { return game.get(round).get(index); }
+
+    /** Число набирать дольше, чем нажать на ответ. */
+    private long time() { return !game.isEmpty() && current().num() ? questionMs * 3 / 2 : questionMs; }
+
+    /**
+     * «Кто ближе»: ближайший получает 10, точный ответ — 15, почти попавшие — 5.
+     * Дальше answer = 0 у победителя и 1 у остальных ответивших.
+     */
+    private void closest() {
+        long value = Long.parseLong(current().answers[0]), best = Long.MAX_VALUE;
+        boolean year = current().unit.equals("год");
+        for (Player p : players.values()) if (p.answer >= 0) best = Math.min(best, Math.abs(p.num - value));
+        for (Player p : players.values()) {
+            p.gained = 0;
+            if (p.answer < 0) continue;
+            long d = Math.abs(p.num - value);
+            // одному игроку не с кем соревноваться: нужно просто попасть рядом
+            boolean win = d == best && (players.size() > 1 || (year ? d <= 10 : d * 100 <= value * 15));
+            boolean near = year ? d <= 5 : d * 100 <= value * 5;
+            p.answer = win ? 0 : 1;
+            int points = d == 0 ? 15 : win ? 10 : near ? 5 : 0;
+            p.gained = doubled() ? points * 2 : points;
+            p.score += p.gained;
+            if (win) p.right++;
+        }
+        phase("reveal", REVEAL_MS);
     }
 
     private void reveal() {
+        if (current().num()) { closest(); return; }
         for (Player p : players.values()) {
             p.gained = 0;
             if (p.answer == correct) {
@@ -374,7 +406,11 @@ public class GameServer {
             case "/api/answer":
                 if (me != null && pausedLeft < 0 && phase.equals("question") && me.answer < 0
                         && String.valueOf(step).equals(q.get("step"))) {
-                    String a = q.getOrDefault("a", "");
+                    String a = q.getOrDefault("a", ""), n = q.getOrDefault("n", "");
+                    if (current().num()) {
+                        if (n.matches("\\d{1,9}")) { me.num = Long.parseLong(n); me.answer = 0; me.answeredAt = now(); changed(); }
+                        return "{\"ok\":true}";
+                    }
                     if (a.matches("[0-3]") && a.charAt(0) - '0' < shown.length) { me.answer = a.charAt(0) - '0'; me.answeredAt = now(); changed(); }
                 }
                 return "{\"ok\":true}";
@@ -454,7 +490,7 @@ public class GameServer {
         s.append("\"v\":").append(version).append(",\"phase\":").append(str(phase)).append(",\"step\":").append(step);
         s.append(",\"paused\":").append(pausedLeft >= 0);
         s.append(",\"left\":").append(pausedLeft >= 0 ? pausedLeft : deadline > 0 ? Math.max(0, deadline - now) : 0);
-        s.append(",\"total\":").append(questionMs).append(",\"perRound\":").append(PER_ROUND);
+        s.append(",\"total\":").append(time()).append(",\"perRound\":").append(PER_ROUND);
         s.append(",\"round\":").append(round).append(",\"index\":").append(index);
         s.append(",\"last\":").append(!game.isEmpty() && doubled());
         s.append(",\"rounds\":[");
@@ -475,6 +511,8 @@ public class GameServer {
             s.append(",\"topic\":").append(str(q.topic)).append(",\"q\":").append(str(q.text)).append(",\"answers\":[");
             for (int i = 0; i < shown.length; i++) s.append(i > 0 ? "," : "").append(str(shown[i]));
             s.append(']');
+            if (q.num()) s.append(",\"unit\":").append(str(q.unit));
+            if (q.num() && open) s.append(",\"value\":").append(q.answers[0]);
             if (q.media.startsWith("mel:")) s.append(",\"mel\":").append(str(q.media.substring(4)));
             if (q.media.startsWith("img:")) s.append(",\"img\":").append(str("p-" + q.media.split(":")[open ? 2 : 1] + ".jpg"));
             if (open) s.append(",\"correct\":").append(correct).append(",\"fact\":").append(str(q.fact));
@@ -488,6 +526,7 @@ public class GameServer {
              .append(",\"right\":").append(p.right).append(",\"online\":").append(p.online(now))
              .append(",\"answered\":").append(p.answer >= 0);
             if (open) s.append(",\"answer\":").append(p.answer).append(",\"gained\":").append(p.gained);
+            if (asking && p.answer >= 0 && (open || p.id.equals(id)) && current().num()) s.append(",\"num\":").append(p.num);
             if (p.id.equals(id)) s.append(",\"me\":true,\"mine\":").append(p.answer);
             s.append('}');
         }
@@ -627,7 +666,8 @@ public class GameServer {
             q.theme = theme;
             q.topic = r.name;
             q.text = p[0]; q.fact = p[5];
-            q.answers = p[3].isEmpty() ? new String[]{p[1], p[2]} : new String[]{p[1], p[2], p[3], p[4]};
+            if (q.num()) { q.unit = p[2]; Long.parseLong(p[1]); }
+            q.answers = q.num() ? new String[]{p[1]} : p[3].isEmpty() ? new String[]{p[1], p[2]} : new String[]{p[1], p[2], p[3], p[4]};
             r.all.add(q);
         }
         if (topicsFile.exists()) {
