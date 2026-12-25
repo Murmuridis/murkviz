@@ -48,8 +48,8 @@ const Sea=(()=>{
   const ok=once('r','Готово',()=>send(true));ok.disabled=!full;main.append(t,two,ok)}
  function battle(s){
   const i=s.me,me=s.sides[i],foe=s.sides[1-i],l=s.last,shot=S.phase=='seaShot',mine=s.turn==i;
-  if(S.phase=='seaSunk'&&!foe.afloat)return mid(el('h1','big red','Последний!'),boat(220),el('p','msg','Весь флот соперника на дне'));
-  if(S.phase=='seaSunk'&&!me.afloat)return mid(el('h1','big','Флот на дне'),el('p','msg','Смотрите на телевизор'));
+  if(S.phase=='seaSunk'&&!foe.afloat)return mid(el('h1','big red','Последний!'),Fun.mini('win',0,1),el('p','msg','Весь флот соперника на дне'));
+  if(S.phase=='seaSunk'&&!me.afloat)return mid(el('h1','big','Флот на дне'),Fun.mini('sunk',1,1),el('p','msg','Смотрите на телевизор'));
   if(mine){
    if(aim>=0&&foe.marks[aim]!='.')aim=-1;
    let m=!l?'Первый выстрел за вами':l.by==i?A.cell(l.c)+(l.r==2?': убит! Стреляйте ещё':': ранен. Добивайте!'):'Соперник промахнулся: '+A.cell(l.c);
@@ -64,7 +64,7 @@ const Sea=(()=>{
  }
  function win(s){const me=s.sides[s.me],foe=s.sides[1-s.me],w=me.afloat>0,st=el('div','stat');
   [['выстрелов',me.shots],['попаданий',me.hits],['счёт вечера',me.wins+' : '+foe.wins]].forEach(([a,b])=>{const d=el('div');d.append(el('span','',a),el('span','',b));st.append(d)});
-  const g=el('div','grade','Оценка за бой');g.append(el('b','red',A.mark(w,me.hits)));mid(el('h1','big'+(w?' red':''),w?'Победа!':'Флот на дне'),boat(180),g,st,once('r',w?'Ещё партию':'Реванш',go),once('l','На сегодня хватит',()=>post('enough')))}
+  const g=el('div','grade','Оценка за бой');g.append(el('b','red',A.mark(w,me.hits)));mid(el('h1','big'+(w?' red':''),w?'Победа!':'Флот на дне'),Fun.mini(w?'win':'sunk',!w,1),g,st,once('r',w?'Ещё партию':'Реванш',go),once('l','На сегодня хватит',()=>post('enough')))}
 
  function draw(){const me=S.players.find(p=>p.me),s=S.sea;
   if(!me)return join();

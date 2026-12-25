@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>МурКвиз</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="sea.css">
+<title>МурКвиз</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="sea.css"><link rel="stylesheet" href="fun.css">
 <style>
 html{font-size:min(1vw,1.7778vh)}
 body{height:100vh;overflow:hidden;background:linear-gradient(#081f1e,#0f3530 70%,#1b4a42);user-select:none;-webkit-user-select:none}
@@ -44,6 +44,8 @@ h1{font-size:8rem}h2{font-size:4.2rem;text-wrap:balance}
 .p.off{opacity:.45}.p b{font-weight:900}.p em{font-style:normal;color:var(--gold);font-weight:900}
 .m{display:inline-block;width:1em;height:1em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffc069,var(--mand) 55%,#c9640c);position:relative;flex:none}
 .m:after{content:"";position:absolute;left:46%;top:-16%;width:44%;height:26%;background:#5fae62;border-radius:0 100% 0 100%}
+/* ответ открыт: справа от вопроса место для героя */
+#q.open{padding-right:36rem}#q.open h2{font-size:3rem}.split #q.open{padding-right:0;height:11.2rem;align-items:flex-start}.split #q.open h2{font-size:2rem;max-width:15rem}.split #q.open~#ans{gap:.6rem}.split #q.open~#ans .a{min-height:4rem;font-size:1.8rem;padding:.3rem 1.2rem}
 /* картина, мелодия, темы */
 .split{flex:1;display:grid;grid-template-columns:40rem 1fr;gap:3rem;min-height:0;align-items:center}
 .split img{width:40rem;height:31rem;object-fit:contain}
@@ -70,10 +72,11 @@ h1{font-size:8rem}h2{font-size:4.2rem;text-wrap:balance}
 <svg id="trees" viewBox="0 0 1600 260" preserveAspectRatio="none" aria-hidden="true"></svg>
 <canvas id="snow"></canvas><svg id="garland" viewBox="0 0 1600 144" preserveAspectRatio="none" aria-hidden="true"></svg>
 <main id="main"></main>
-<div id="menu" hidden><h2>Пауза</h2><button data-m="go">Продолжить</button><button data-m="stop">Закончить игру</button><button data-m="exit">Выйти из МурКвиза</button></div>
+<div id="fun" aria-hidden="true"></div>
+<div id="menu" hidden><h2>Пауза</h2><button data-m="go">Продолжить</button><button data-m="stop">Закончить игру</button><button data-m="fun"></button><button data-m="exit">Выйти из МурКвиза</button></div>
 <div id="upd" hidden></div>
 <div id="topics" hidden><h2>Какие темы берём?</h2><div></div><p class="hint"></p></div>
-<script src="qrcode.js"></script><script src="sea.js"></script><script src="sea-tv.js"></script>
+<script src="qrcode.js"></script><script src="fun-cast.js"></script><script src="fun-sound.js"></script><script src="fun-lines.js"></script><script src="fun.js"></script><script src="sea.js"></script><script src="sea-tv.js"></script>
 <script>
 const $=s=>document.querySelector(s), main=$('#main'), L='АБВГ';
 let S=null, got=0, key='', muted=false, menuAt=0, sel=0;
@@ -184,7 +187,7 @@ function render(){
   const c=el('div','disp');c.id='cnt';c.style.cssText='font-size:7rem;color:var(--gold);margin-top:2rem';main.append(c);bell(C);bell(E,.15);bell(G,.3);
  }else if(S.phase=='question'||S.phase=='reveal'){
   const open=S.phase=='reveal',t=el('div','top');t.append(el('span','',S.topic),el('span','','Вопрос '+(S.index+1)+' из '+S.perRound));
-  const q=el('div');q.id='q';q.append(el('h2','',S.q));if(S.mel){const b=el('div','bells');for(let i=0;i<5;i++)b.append(el('b'));q.append(b)}const g=el('div');g.id='ans';
+  const q=el('div',open&&Fun.label()!='Сценки: выключены'?'open':'');q.id='q';q.append(el('h2','',S.q));if(S.mel&&!open){const b=el('div','bells');for(let i=0;i<5;i++)b.append(el('b'));q.append(b)}const g=el('div');g.id='ans';
   S.answers.forEach((x,i)=>{const picks=open?S.players.filter(p=>p.answer==i):[];const a=el('div','a'+(open?(i==S.correct?' yes':' no'+(picks.length?' picked':'')):'')),n=el('i','',L[i]);n.style.background=`var(--c${i})`;a.append(n,el('span','',x));picks.forEach(p=>a.append(el('small','',p.name)));g.append(a)});
   const f=el('div','',open?S.fact:'');f.id='fact';const s=el('div');s.id='score';scores(s);if(S.img){const w=el('div','split'),r=el('div'),im=el('img');im.src=S.img;im.alt='';r.append(q,g);w.append(im,r);main.append(t,w,f,s)}else main.append(t,q,g,f,s);
   if(fresh&&open){if(S.players.some(p=>p.gained)){bell(E);bell(G,.1);bell(1046.5,.2)}else{bell(C,0,.12);bell(392,.18,.12)}}else if(fresh&&!S.mel)bell(G,0,.1);
@@ -200,14 +203,14 @@ function render(){
 render.n=0;
 
 const items=[...document.querySelectorAll('#menu button')];
-const paint=()=>items.forEach((b,i)=>b.classList.toggle('on',i==sel));
+const paint=()=>items.forEach((b,i)=>{b.classList.toggle('on',i==sel);if(b.dataset.m=='fun')b.textContent=Fun.label()});
 function menuShow(on){const m=$('#menu');if(on&&m.hidden){sel=0;paint()}m.hidden=!on}
-const act=async m=>{if(m=='go')post('pause',{on:0});else if(m=='stop')post('stop');else{await post('stop');exit()}};
+const act=async m=>{if(m=='fun'){Fun.setMode();return paint()}if(m=='go')post('pause',{on:0});else if(m=='stop')post('stop');else{await post('stop');exit()}};
 items.forEach(b=>b.onclick=()=>act(b.dataset.m));
 const exit=()=>window.TV&&TV.exit();
 /* сюда приходят кнопки пульта */
 window.remote=k=>{if(!S)return k=='back'&&exit();
- if(!$('#menu').hidden){if(k=='up')sel=(sel+2)%3;if(k=='down')sel=(sel+1)%3;paint();if(k=='ok')act(items[sel].dataset.m);if(k=='back')act('go');return}
+ if(!$('#menu').hidden){if(k=='up')sel=(sel+3)%4;if(k=='down')sel=(sel+1)%4;paint();if(k=='ok')act(items[sel].dataset.m);if(k=='back')act('go');return}
  if(!upd.hidden){if(k=='ok')updOk();if(k=='back')upd.hidden=true;return}
  if(!T.hidden){const n=S.topics.length+1;if(k=='up'&&cur>1)cur-=2;if(k=='down')cur=Math.min(n-1,cur+2);if(k=='left'&&cur%2)cur--;if(k=='right'&&cur%2==0&&cur<n-1)cur++;topics();if(k=='ok')pick();if(k=='back')closeTopics();return}
  if(Sea.on(S))return Sea.remote(k);
@@ -215,5 +218,5 @@ window.remote=k=>{if(!S)return k=='back'&&exit();
  if(k=='back')return S.phase=='final'?exit():post('pause',{on:1});
  if(k=='ok'&&S.phase!='question')next()};
 addEventListener('keydown',e=>{const k={Enter:'ok',Escape:'back',ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'}[e.key];if(k&&!e.repeat){e.preventDefault();remote(k)}});
-(async()=>{let v=0;for(;;){try{const r=await(await fetch('/api/state?v='+v)).json();S=r;got=performance.now();v=r.v;render()}catch(e){await new Promise(r=>setTimeout(r,700))}}})();
+(async()=>{let v=0;for(;;){try{const r=await(await fetch('/api/state?v='+v)).json();S=r;got=performance.now();v=r.v;render();try{Fun.tv(S,Sea.on(S))}catch(e){console.error(e)}}catch(e){await new Promise(r=>setTimeout(r,700))}}})();
 </script></html>
