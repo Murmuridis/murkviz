@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c2a27">
-<title>МурКвиз</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="sea.css">
+<title>МурКвиз</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="sea.css"><link rel="stylesheet" href="fun.css">
 <style>
 body{min-height:100dvh;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));font-size:18px;touch-action:manipulation}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:32px;color:var(--dim)}
@@ -19,7 +19,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 #err{color:#ffb3a8;min-height:24px;text-align:center}
 </style>
 <header id="head" hidden><b id="nm"></b><span id="sc"></span></header><div id="bar" hidden><u></u></div><main id="main"></main>
-<script src="sea.js"></script><script src="sea-phone.js"></script>
+<script src="fun-cast.js"></script><script src="fun-lines.js"></script><script src="fun.js"></script><script src="sea.js"></script><script src="sea-phone.js"></script>
 <script>
 const $=s=>document.querySelector(s),main=$('#main'),L='АБВГ';let S,got=0,key='',lost=false,sent=-1,wake;
 const mem={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -28,7 +28,7 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const post=async(p,q)=>(await fetch('/api/'+p+'?'+new URLSearchParams({id,...q}),{method:'POST'})).json();
 const word=(n,a,b,c)=>{const d=n%10,h=n%100;return d==1&&h!=11?a:d>1&&d<5&&(h<12||h>14)?b:c};
 const mand=n=>n+' '+word(n,'мандарин','мандарина','мандаринов');
-const say=(a,b,go)=>{main.className='mid';main.append(el('h1','',a));if(b)main.append(el('p','dim',b));if(go){const x=el('button','go',go);x.onclick=()=>{x.disabled=true;post('next',{step:S.step}).catch(()=>x.disabled=false)};main.append(x)}};
+const say=(a,b,go,fun)=>{main.className='mid';if(fun)main.append(fun);main.append(el('h1','',a));if(b)main.append(el('p','dim',b));if(go){const x=el('button','go',go);x.onclick=()=>{x.disabled=true;post('next',{step:S.step}).catch(()=>x.disabled=false)};main.append(x)}};
 function join(){main.className='mid';main.append(el('h1','','МурКвиз'),el('p','dim','Как вас зовут?'));
  const f=el('form'),q=el('div','quick'),i=el('input'),e=el('div');i.maxLength=14;i.placeholder='Имя';i.setAttribute('aria-label','Имя');i.autocomplete='off';i.value=mem.get('name')||'';e.id='err';
  const go=async n=>{n=n.trim();if(!n){e.textContent='Введите имя';return}try{const r=await post('join',{name:n});if(r.error)e.textContent=r.error;else mem.set('name',n)}catch(x){e.textContent='Нет связи с телевизором'}};
@@ -43,12 +43,12 @@ function render(){const me=S.players.find(p=>p.me);
  if(!me)return join();
  if(S.paused)return say('Пауза','Продолжить можно пультом.');
  if(S.phase=='lobby'){say('Вы в игре',S.players.length>1?'Все готовы?':'Ждём второго игрока. Можно начать и одному.','Начать');const sb=el('button','a','Морской бой на двоих');sb.style.cssText='flex:none;justify-content:center';sb.onclick=()=>post('mode',{m:'sea'});main.append(sb);const x=el('button','dim','Сменить имя');x.onclick=()=>post('leave');main.append(x);return}
- if(S.phase=='intro')return say(S.rounds[S.round],S.last?'Последний раунд: мандарины вдвойне!':'Приготовьтесь');
- if(S.phase=='roundEnd')return say(mand(me.score),'Раунд окончен','Дальше');
- if(S.phase=='final'){const t=Math.max(...S.players.map(p=>p.score)),w=S.players.filter(p=>p.score==t);return say(S.players.length>1&&t&&me.score==t?(w.length>1?'Ничья!':'Победа!'):mand(me.score),'Верных ответов: '+me.right+' из '+S.perRound*S.rounds.length,'Сыграть ещё')}
+ if(S.phase=='intro')return say(S.rounds[S.round],S.last?'Последний раунд: мандарины вдвойне!':'Приготовьтесь',null,Fun.mini('start',0,1));
+ if(S.phase=='roundEnd')return say(mand(me.score),'Раунд окончен','Дальше',Fun.mini('mid',0,1));
+ if(S.phase=='final'){const t=Math.max(...S.players.map(p=>p.score)),w=S.players.filter(p=>p.score==t);return say(S.players.length>1&&t&&me.score==t?(w.length>1?'Ничья!':'Победа!'):mand(me.score),'Верных ответов: '+me.right+' из '+S.perRound*S.rounds.length,'Сыграть ещё',Fun.mini(S.players.length<2?'end':me.score<t?'pLose':w.length>1?'pTie':'pWin',me.score<t,1))}
  const open=S.phase=='reveal',mine=me.mine;if(sent!=S.step&&!open)navigator.vibrate&&navigator.vibrate(30);sent=S.step;
  if(!open&&(S.img||S.mel))main.append(el('p','dim',S.img?'Картина — на телевизоре':'Слушайте телевизор'));
- main.append(el('h2','',open?(mine==S.correct?'Верно! +'+me.gained:mine<0?'Не успели':'Мимо'):S.q));
+ if(open){const h=el('div','revh'),ok=mine==S.correct;h.append(el('h2','',ok?'Верно! +'+me.gained:mine<0?'Не успели':'Мимо'),Fun.mini(ok?'pGood':mine<0?'pNone':'pBad',!ok));main.append(h)}else main.append(el('h2','',S.q));
  S.answers.forEach((x,i)=>{const b=el('button','a'+(i==mine?' mine':'')+(open?(i==S.correct?' yes':' fade'):mine>=0&&i!=mine?' fade':'')),n=el('i','',L[i]);n.style.background=`var(--c${i})`;b.append(n,el('span','',x));b.disabled=open||mine>=0;
   b.onclick=()=>{main.querySelectorAll('.a').forEach(z=>{z.disabled=true;if(z!=b)z.classList.add('fade')});b.classList.add('mine');post('answer',{a:i,step:S.step}).catch(()=>{key='';render()})};main.append(b)});
  if(open){const x=el('button','go','Дальше');x.onclick=()=>{x.disabled=true;post('next',{step:S.step}).catch(()=>x.disabled=false)};main.append(x)}}

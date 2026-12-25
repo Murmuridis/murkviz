@@ -52,7 +52,7 @@ const Sea=(()=>{
 
  const on=S=>S.phase.startsWith('sea')||S.phase=='lobby'&&S.seaMode;
  function render(S){
-  if(!box){box=document.createElement('div');box.id='sea';document.body.insertBefore(box,document.querySelector('#menu'));box.onclick=e=>{const k=e.target.closest('[data-k]');if(k)remote(k.dataset.k)}}
+  if(!box){box=document.createElement('div');box.id='sea';document.body.insertBefore(box,document.querySelector('#fun'));box.onclick=e=>{const k=e.target.closest('[data-k]');if(k)remote(k.dataset.k)}}
   const s=S.sea,fresh=step!=S.step,was=phase;box.hidden=false;
   const h=page(S.phase=='lobby'?lobby(S):S.phase=='seaPlace'?place(S,s):S.phase=='seaSunk'?sunk(S,s,1):S.phase=='seaWin'?win(S,s):battle(S,s,1));
   if(h!=html||fresh){html=h;box.innerHTML=h}
