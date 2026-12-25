@@ -1,6 +1,7 @@
 #!/bin/bash
 # Партия на эмуляторе Android TV: пульт через adb, два игрока через curl.
 set -x
+adb() { timeout 60 "$(which adb)" "$@"; }
 OUT=emu-out; mkdir -p $OUT; echo "проверка началась" > $OUT/result.txt
 B=http://127.0.0.1:18099
 shot() { sleep "${2:-1}"; adb exec-out screencap -p > "$OUT/$1.png"; }
@@ -16,7 +17,7 @@ adb shell am start -W -n nl.mikem.murkviz/.MainActivity
 shot u1_menu 15
 key DPAD_DOWN DPAD_DOWN DPAD_DOWN DPAD_DOWN DPAD_CENTER; shot u2_found 3
 key DPAD_CENTER; shot u3_permission 4
-key DPAD_CENTER; shot u3b_allowed 1; key BACK; adb shell am start -W -n nl.mikem.murkviz/.MainActivity
+key DPAD_CENTER; shot u3b_allowed 1; key BACK; adb shell am start -n nl.mikem.murkviz/.MainActivity
 shot u4_progress 5; shot u5_confirm 20
 press Update Install; sleep 15; shot u6_after 1
 say "после обновления: $(ver)"
