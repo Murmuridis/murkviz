@@ -24,8 +24,8 @@ async def main():
     await until(lambda s:len(s['players'])==1)
     await ph[1].click('text=Бася'); await asyncio.sleep(.3); print('dup:',await ph[1].inner_text('#err'))
     await ph[1].click('text=Мурочка'); await until(lambda s:len(s['players'])==2)
-    await tv.keyboard.press('ArrowRight'); await until(lambda s:not s['single']); await tv.keyboard.press('ArrowLeft'); await until(lambda s:s['single']); await shot(tv,'02-one')
-    await tv.keyboard.press('ArrowDown'); await shot(tv,'12-topics')
+    await tv.keyboard.press('ArrowDown'); await tv.keyboard.press('ArrowRight'); await until(lambda s:not s['single']); await tv.keyboard.press('ArrowLeft'); await until(lambda s:s['single']); await shot(tv,'02-one')
+    await tv.keyboard.press('ArrowDown'); await tv.keyboard.press('Enter'); await shot(tv,'12-topics')
     for _ in range(6): await tv.keyboard.press('ArrowDown')
     await tv.keyboard.press('Enter'); await until(lambda s:not any(t['on'] for t in s['topics'])); await tv.keyboard.press('Escape'); await asyncio.sleep(.2); assert not await tv.evaluate("document.querySelector('#topics').hidden")
     for want in ('Правда или выдумка','Картина и художник','Угадай мелодию'):
@@ -36,7 +36,7 @@ async def main():
         await tv.keyboard.press(('ArrowUp' if c//2>i//2 else 'ArrowDown') if c//2!=i//2 else ('ArrowRight' if c<i else 'ArrowLeft'))
       assert await tv.evaluate('cur')==i; await tv.keyboard.press('Enter'); await until(lambda s:s['topics'][i]['on'])
     await shot(tv,'13-topics3'); await tv.keyboard.press('Escape'); await asyncio.sleep(.2); assert await tv.evaluate("document.querySelector('#topics').hidden")
-    await tv.keyboard.press('ArrowRight'); await until(lambda s:not s['single'])
+    await tv.keyboard.press('ArrowUp'); await tv.keyboard.press('ArrowRight'); await until(lambda s:not s['single']); await tv.keyboard.press('ArrowUp')
     await shot(tv,'02-lobby'); await shot(ph[0],'p2-lobby')
     seen=[]; done=set(); exp=[0,0]; 
     await tv.keyboard.press('Enter')

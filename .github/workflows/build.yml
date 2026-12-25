@@ -27,7 +27,7 @@ jobs:
           CODE=$((GITHUB_RUN_NUMBER + 4))
           bash ci/build_apk.sh $CODE
           cp build/apk/MurKviz.apk murkviz.apk
-          echo "{\"code\": $CODE, \"name\": \"1.0.$CODE\"}" > version.json
+          bash ci/version_json.sh $CODE murkviz.apk > version.json
           echo "NAME=1.0.$CODE" >> "$GITHUB_ENV"
       - name: Выложить в релиз latest
         if: github.ref == 'refs/heads/main'

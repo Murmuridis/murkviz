@@ -19,6 +19,7 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q aapt zipalign apksigner dalvik-exchange libandroid-23-java
+          bash ci/build_apk.sh 1 && cp build/apk/MurKviz.apk old.apk
           bash ci/build_apk.sh 9999
       - name: KVM
         run: |

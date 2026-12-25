@@ -20,6 +20,7 @@ public class MainActivity extends Activity {
     private WebView web;
     private volatile GameServer server;
     private volatile boolean closed;
+    private Updater updater;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -31,6 +32,7 @@ public class MainActivity extends Activity {
             message("Обновите «Android System WebView» в Google Play: без него МурКвиз не запустится.");
             return;
         }
+        updater = new Updater(this);
         web.setBackgroundColor(Color.rgb(12, 42, 39));
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -70,6 +72,16 @@ public class MainActivity extends Activity {
     private class Bridge {
         @JavascriptInterface
         public void exit() { runOnUiThread(new Runnable() { public void run() { finish(); } }); }
+
+        /** Состояние обновления в JSON, страница опрашивает его сама. */
+        @JavascriptInterface
+        public String update() { return updater.json(); }
+
+        @JavascriptInterface
+        public void checkUpdate() { updater.startCheck(); }
+
+        @JavascriptInterface
+        public void installUpdate() { runOnUiThread(new Runnable() { public void run() { updater.startInstall(); } }); }
     }
 
     /** Кольцо, OK и «Назад» на пульте. */
@@ -113,6 +125,12 @@ public class MainActivity extends Activity {
     protected void onStart() {
         super.onStart();
         if (web != null) web.onResume();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (updater != null) updater.resumed();
     }
 
     @Override

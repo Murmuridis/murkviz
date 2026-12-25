@@ -22,7 +22,7 @@ async def main():
       r=await x.evaluate('[document.documentElement.scrollHeight-innerHeight,document.documentElement.scrollWidth-innerWidth]')
       if max(r)>1: print('не влезает',n,r)
     await tv.goto(B+'/tv'); await until(lambda s:1); await shot(tv,'s00-quiz')
-    await tv.keyboard.press('ArrowUp'); await until(lambda s:s['seaMode']); await shot(tv,'s01-lobby0')
+    [await tv.keyboard.press(k) for k in ['ArrowDown']*3+['Enter']]; await until(lambda s:s['seaMode']); await shot(tv,'s01-lobby0')
     await tv.evaluate('''()=>{window.played=[];const o=AudioContext.prototype.createDynamicsCompressor;for(const k in Sea.snd){const f=Sea.snd[k];Sea.snd[k]=(...a)=>{played.push(k);return f(...a)}}}''')
     for x in ph: await x.goto(B+'/')
     await ph[0].wait_for_selector('.name'); await shot(ph[0],'s02-p-join'); await ph[0].click('.name:has-text("Бася")'); await until(lambda s:len(s['players'])==1)
@@ -100,7 +100,7 @@ async def main():
       else: await tv.keyboard.press('Enter')
     await until(lambda s:s['phase']=='seaPlace'); await tv.keyboard.press('Escape'); await until(lambda s:s['paused']); await tv.keyboard.press('ArrowDown'); await tv.keyboard.press('Enter'); await until(lambda s:s['phase']=='lobby' and s['seaMode'])
     # викторина после боя
-    await tv.keyboard.press('ArrowDown'); await until(lambda s:not s['seaMode']); await tv.keyboard.press('Enter'); await until(lambda s:s['phase']=='intro'); await shot(tv,'s13-quiz'); await shot(ph[0],'s13-p-quiz')
+    await tv.keyboard.press('ArrowDown'); await until(lambda s:not s['seaMode']); [await tv.keyboard.press(k) for k in ['ArrowUp']*3+['Enter']]; await until(lambda s:s['phase']=='intro'); await shot(tv,'s13-quiz'); await shot(ph[0],'s13-p-quiz')
     print('звуки',{k:(await tv.evaluate('played')).count(k) for k in('tick','pencil','splash','boom','sunk','win')})
     await b.close(); print('ошибок на страницах:',errs)
 asyncio.run(main())
