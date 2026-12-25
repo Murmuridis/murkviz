@@ -10,7 +10,7 @@ get() { curl -s -m 25 "$B/api/state?v=0" | python3 -c "import json,sys;s=json.lo
 say() { echo "$*" >> $OUT/result.txt; }
 # обновление из приложения: старая сборка скачивает релиз с GitHub
 ver() { adb shell dumpsys package nl.mikem.murkviz | grep -m1 versionName | tr -d ' \r'; }
-press() { adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb pull /sdcard/u.xml u.xml >/dev/null; XY=$(python3 ci/find_button.py u.xml "$@"); say "кнопка установки: ${XY:-не найдена}"; [ -n "$XY" ] && adb shell input tap $XY; }
+press() { adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb shell cat /sdcard/u.xml > u.xml; cp u.xml $OUT/window.xml; XY=$(python3 ci/find_button.py u.xml "$@"); say "кнопка установки: ${XY:-не найдена}"; [ -n "$XY" ] && adb shell input tap $XY; }
 adb install -r old.apk
 say "до обновления: $(ver)"
 adb shell am start -W -n nl.mikem.murkviz/.MainActivity
@@ -19,6 +19,7 @@ key DPAD_DOWN DPAD_DOWN DPAD_DOWN DPAD_DOWN DPAD_CENTER; shot u2_found 3
 key DPAD_CENTER; shot u3_permission 4
 key DPAD_CENTER; shot u3b_allowed 1; key BACK; adb shell am start -n nl.mikem.murkviz/.MainActivity
 shot u4_progress 5; shot u5_confirm 20
+adb logcat -d | grep -iE "packageinstaller|InstallStaging|InstallInstalling|murkviz" | tail -60 > $OUT/install.txt
 press Update Install; sleep 15; shot u6_after 1
 say "после обновления: $(ver)"
 adb uninstall nl.mikem.murkviz

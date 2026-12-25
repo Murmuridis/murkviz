@@ -24,8 +24,7 @@ import java.security.MessageDigest;
 /** Обновление с GitHub: проверка, загрузка со сверкой SHA-256, установка с подтверждением на экране. */
 class Updater {
     private static final String BASE = "https://github.com/Murmuridis/murkviz/releases/download/latest/";
-    /** Последний запущенный экземпляр — сюда InstallReceiver сообщает итог установки. */
-    static volatile Updater current;
+    static final String INSTALL = "nl.mikem.murkviz.INSTALL";
 
     private final Activity app;
     private int code;
@@ -38,7 +37,6 @@ class Updater {
 
     Updater(Activity a) {
         app = a;
-        current = this;
         try {
             PackageInfo p = a.getPackageManager().getPackageInfo(a.getPackageName(), 0);
             code = p.versionCode;
@@ -150,14 +148,25 @@ class Updater {
                 while ((n = in.read(b)) > 0) out.write(b, 0, n);
                 s.fsync(out);
             }
-            Intent i = new Intent(app, InstallReceiver.class);
-            // 0x02000000 — FLAG_MUTABLE: система дописывает в ответ итог установки
-            s.commit(PendingIntent.getBroadcast(app, id, i, PendingIntent.FLAG_UPDATE_CURRENT | 0x02000000).getIntentSender());
+            // Ответ установщика приходит в открытый экран: оттуда можно показать окно подтверждения.
+            // 0x02000000 — FLAG_MUTABLE: с Android 12 без него система не сможет дописать итог
+            Intent i = new Intent(app, MainActivity.class).setAction(INSTALL);
+            int flags = PendingIntent.FLAG_UPDATE_CURRENT | (android.os.Build.VERSION.SDK_INT >= 31 ? 0x02000000 : 0);
+            s.commit(PendingIntent.getActivity(app, 1, i, flags).getIntentSender());
         }
         f.delete();
     }
 
-    void result(int status, String text) {
+    void answer(Intent i) {
+        int status = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
+        String text = i.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
+        if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+            Intent ask = i.getParcelableExtra(Intent.EXTRA_INTENT);
+            try {
+                app.startActivity(ask);
+                return;
+            } catch (RuntimeException e) { status = PackageInstaller.STATUS_FAILURE; text = "не открылось окно установки"; }
+        }
         if (status == PackageInstaller.STATUS_FAILURE_ABORTED) { state = "available"; message = "Установка отменена."; }
         else if (status != PackageInstaller.STATUS_SUCCESS) fail("Обновление не установилось" + (text == null ? "." : ": " + text));
     }

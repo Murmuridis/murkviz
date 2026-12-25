@@ -1,6 +1,7 @@
 package nl.mikem.murkviz;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.KeyEvent;
@@ -125,6 +126,12 @@ public class MainActivity extends Activity {
     protected void onStart() {
         super.onStart();
         if (web != null) web.onResume();
+    }
+
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        if (Updater.INSTALL.equals(i.getAction()) && updater != null) updater.answer(i);
     }
 
     @Override
