@@ -16,6 +16,9 @@ input{font:700 22px Nunito,sans-serif;color:var(--deep);background:var(--snow);b
 .a i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:900 20px Nunito;color:#fff}
 .a.mine{outline:3px solid var(--gold)}.a.fade{opacity:.4}.a.yes{background:var(--snow);color:var(--deep);opacity:1}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.num-box{background:var(--deep);border-radius:16px;min-height:62px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:30px;font-weight:900}.num-box span{font-size:18px;font-weight:700;color:var(--dim)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;flex:1;max-height:330px}.keys button{min-height:50px;border-radius:14px;background:var(--pine);font-size:26px;font-weight:900}.keys .ok{background:var(--mand);color:#2a1300;font-size:20px}.keys button:disabled{opacity:.4}
+.res{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--deep);border-radius:16px;padding:14px 16px;font-size:19px}.res b{font-weight:900;text-align:right}.res.true{background:var(--snow);color:var(--deep)}.res.me{outline:3px solid var(--gold)}
 #err{color:#ffb3a8;min-height:24px;text-align:center}
 </style>
 <header id="head" hidden><b id="nm"></b><span id="sc"></span></header><div id="bar" hidden><u></u></div><main id="main"></main>
@@ -28,7 +31,23 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const post=async(p,q)=>(await fetch('/api/'+p+'?'+new URLSearchParams({id,...q}),{method:'POST'})).json();
 const word=(n,a,b,c)=>{const d=n%10,h=n%100;return d==1&&h!=11?a:d>1&&d<5&&(h<12||h>14)?b:c};
 const mand=n=>n+' '+word(n,'мандарин','мандарина','мандаринов');
+/* «Кто ближе»: число с единицей */
+const numWord=n=>S.unit=='год'?n+' год':String(n).replace(/\B(?=(\d{3})+$)/g,n>9999?'\u202f':'')+'\u00a0'+word(n,...S.unit.split(','));
+let typed='',typedStep=-1;
 const say=(a,b,go,fun)=>{main.className='mid';if(fun)main.append(fun);main.append(el('h1','',a));if(b)main.append(el('p','dim',b));if(go){const x=el('button','go',go);x.onclick=()=>{x.disabled=true;post('next',{step:S.step}).catch(()=>x.disabled=false)};main.append(x)}};
+/* «Кто ближе»: свои крупные кнопки, чтобы клавиатура телефона не закрывала вопрос */
+function number(open,me){
+ if(open){const row=(a,b,c)=>{const r=el('div','res '+c,a);r.append(el('b','',b));main.append(r)};row('Правильно',numWord(S.value),'true');
+  [...S.players].filter(p=>p.num!=null).sort((a,b)=>Math.abs(a.num-S.value)-Math.abs(b.num-S.value)).forEach(p=>row(p.me?'Ваш ответ':p.name,numWord(p.num),p.me?'me':''));return}
+ if(typedStep!=S.step){typed='';typedStep=S.step}
+ const done=me.mine>=0,box=el('div','num-box'),year=S.unit=='год',u=el('span'),k=el('div','keys');let ok;
+ const show=()=>{box.textContent=(done?String(me.num):typed)||'?';const n=+(done?me.num:typed);u.textContent=year?'год':word(n||5,...S.unit.split(','));box.append(u);if(ok)ok.disabled=!typed};
+ main.append(box);if(done){show();main.append(el('p','dim','Ответ отправлен. Ждём, что скажет соперник.'));return}
+ const key=(t,f,c,a)=>{const b=el('button',c,t);if(a)b.setAttribute('aria-label',a);b.onclick=()=>{f(b);show()};k.append(b);return b};
+ for(const d of '123456789')key(d,()=>{if(typed.length<9)typed=(typed=='0'?'':typed)+d});
+ key('⌫',()=>typed=typed.slice(0,-1),'','Стереть');key('0',()=>{if(typed.length<9)typed=typed=='0'?'0':typed+'0'});
+ ok=key('Готово',b=>{if(!typed)return;k.querySelectorAll('button').forEach(x=>x.disabled=true);post('answer',{n:typed,step:S.step}).catch(()=>{key0()})},'ok');const key0=()=>{k.querySelectorAll('button').forEach(x=>x.disabled=false)};
+ main.append(k);show()}
 function join(){main.className='mid';main.append(el('h1','','МурКвиз'),el('p','dim','Как вас зовут?'));
  const f=el('form'),q=el('div','quick'),i=el('input'),e=el('div');i.maxLength=14;i.placeholder='Имя';i.setAttribute('aria-label','Имя');i.autocomplete='off';i.value=mem.get('name')||'';e.id='err';
  const go=async n=>{n=n.trim();if(!n){e.textContent='Введите имя';return}try{const r=await post('join',{name:n});if(r.error)e.textContent=r.error;else mem.set('name',n)}catch(x){e.textContent='Нет связи с телевизором'}};
@@ -48,7 +67,8 @@ function render(){const me=S.players.find(p=>p.me);
  if(S.phase=='final'){const t=Math.max(...S.players.map(p=>p.score)),w=S.players.filter(p=>p.score==t);return say(S.players.length>1&&t&&me.score==t?(w.length>1?'Ничья!':'Победа!'):mand(me.score),'Верных ответов: '+me.right+' из '+S.perRound*S.rounds.length,'Сыграть ещё',Fun.mini(S.players.length<2?'end':me.score<t?'pLose':w.length>1?'pTie':'pWin',me.score<t,1))}
  const open=S.phase=='reveal',mine=me.mine;if(sent!=S.step&&!open)navigator.vibrate&&navigator.vibrate(30);sent=S.step;
  if(!open&&(S.img||S.mel))main.append(el('p','dim',S.img?'Картина — на телевизоре':'Слушайте телевизор'));
- if(open){const h=el('div','revh'),ok=mine==S.correct;h.append(el('h2','',ok?'Верно! +'+me.gained:mine<0?'Не успели':'Мимо'),Fun.mini(ok?'pGood':mine<0?'pNone':'pBad',!ok));main.append(h)}else main.append(el('h2','',S.q));
+ if(open){const h=el('div','revh'),ok=mine==S.correct;h.append(el('h2','',S.unit&&me.gained?(me.num==S.value?'В точку!':ok?'Ближе всех!':'Почти!')+' +'+me.gained:ok?'Верно! +'+me.gained:mine<0?'Не успели':'Мимо'),Fun.mini(ok?'pGood':mine<0?'pNone':'pBad',!ok));main.append(h)}else main.append(el('h2','',S.q));
+ if(S.unit)number(open,me);
  S.answers.forEach((x,i)=>{const b=el('button','a'+(i==mine?' mine':'')+(open?(i==S.correct?' yes':' fade'):mine>=0&&i!=mine?' fade':'')),n=el('i','',L[i]);n.style.background=`var(--c${i})`;b.append(n,el('span','',x));b.disabled=open||mine>=0;
   b.onclick=()=>{main.querySelectorAll('.a').forEach(z=>{z.disabled=true;if(z!=b)z.classList.add('fade')});b.classList.add('mine');post('answer',{a:i,step:S.step}).catch(()=>{key='';render()})};main.append(b)});
  if(open){const x=el('button','go','Дальше');x.onclick=()=>{x.disabled=true;post('next',{step:S.step}).catch(()=>x.disabled=false)};main.append(x)}}

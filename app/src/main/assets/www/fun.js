@@ -111,7 +111,7 @@ const Fun=(()=>{
   if(!(S.phase=='seaShot'))clear();if(mode=='off'||S.phase=='question')return;
   later(()=>{if(isSea)return sea(S,was);
    if(S.phase=='lobby')return lobby();
-   if(S.phase=='reveal'){const won=S.players.filter(p=>p.gained),ans=S.players.filter(p=>p.answer>=0);return reveal(won.length>1&&won.length==S.players.length?'both':won.length?'one':ans.length?'bad':'none',one(won.map(p=>p.name).concat(won.length?[]:['']))) }
+   if(S.phase=='reveal'){const won=S.players.filter(p=>S.unit?p.answer==0:p.gained),ans=S.players.filter(p=>p.answer>=0);return reveal(won.length>1&&won.length==S.players.length?'both':won.length?'one':ans.length?'bad':'none',one(won.map(p=>p.name).concat(won.length?[]:['']))) }
    if(['intro','roundEnd','final'].includes(S.phase))show(S.phase)},isSea?20:350)}
  const setMode=()=>{mode=MODES[(MODES.indexOf(mode)+1)%3];put('funMode',mode);if(A&&mode!='full')A.stop();if(mode=='off')clear();return mode};
  const label=()=>'Сценки: '+{full:'со звуком',quiet:'без звука',off:'выключены'}[mode];

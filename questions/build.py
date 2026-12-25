@@ -106,6 +106,32 @@ for name,q in MORE:
         k=(p[0].lower(),p[1].lower(),p[6] if len(p)>6 else '')
         assert k not in seen,p;seen.add(k)
     assert len(q)>=46,(name,len(q));res.append((name,q))
+# новые темы (номер 14 — раунд «Кто ближе»: ответ числом)
+def closer(f):
+    t=''
+    for l in open(f,encoding='utf8'):
+        l=l.strip()
+        if not l or l.startswith('# '):continue
+        if l.startswith('#!'):t=l[2:].strip();continue
+        q,n,u,fact=l.split('|');assert n.isdigit() and (u=='год' or len(u.split(','))==3),l
+        yield (t,[q,n,u,'','',fact,'num'])
+def check(name,q):
+    for t,p in q:
+        k=(p[0].lower(),p[1].lower());assert k not in seen,p;seen.add(k)
+    return q
+# старый раздел про кино и музыку делится на два, к каждому добавлены новые вопросы
+i=[n for n,_ in res].index('Советское кино и музыка');old=res.pop(i)[1]
+MUS={'песни из кино','музыка к фильмам','эстрада'}
+WORDS=('песн','музык','сочинил','группу','группы «','певец','прославил')
+mus=[x for x in old if x[0] in MUS or not x[0] and any(w in x[1][0].lower() for w in WORDS) or any(w in x[1][0] for w in ('к песне','«Кино»','«Аквариум»','Вокализ','«День Победы»'))]
+film=[x for x in old if x not in mus]
+res.insert(i,('Кино СССР',film+check('',simple('2b_cinema_new.txt'))));res.insert(i+1,('Музыка СССР',mus+check('',simple('2c_music_new.txt'))))
+# Шампань стала отдельной темой
+j=[n for n,_ in res].index('Наши места');pl=res[j][1];res[j]=('Наши места',[x for x in pl if x[0]!='Шампань'])
+res[j+1:j+1]=[('Бельгия',check('',simple('10_belgium.txt'))),('Пиво',check('',simple('11_beer.txt'))),('Франция',check('',simple('12_france.txt'))),
+              ('Шампань',[x for x in pl if x[0]=='Шампань']+check('',simple('13_champagne.txt')))]
+res.append(('Кто ближе',check('',[x for x in closer('14_closer.txt') if (x[1][0].lower(),x[1][1]) not in seen])))
+for name,q in res:assert len(q)>=46,(name,len(q))
 total=0
 with open('../app/src/main/assets/questions.txt','w',encoding='utf8') as o:
     o.write('# вопрос|верный|неверные|пояснение|картинка или мелодия. Файл собирает questions/build.py\n')

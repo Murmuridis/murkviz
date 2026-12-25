@@ -27,13 +27,14 @@ async def main():
     await tv.keyboard.press('ArrowDown'); await tv.keyboard.press('ArrowRight'); await until(lambda s:not s['single']); await tv.keyboard.press('ArrowLeft'); await until(lambda s:s['single']); await shot(tv,'02-one')
     await tv.keyboard.press('ArrowDown'); await tv.keyboard.press('Enter'); await shot(tv,'12-topics')
     for _ in range(6): await tv.keyboard.press('ArrowDown')
+    for _ in range(2): await tv.keyboard.press('ArrowRight')
     await tv.keyboard.press('Enter'); await until(lambda s:not any(t['on'] for t in s['topics'])); await tv.keyboard.press('Escape'); await asyncio.sleep(.2); assert not await tv.evaluate("document.querySelector('#topics').hidden")
     for want in ('Правда или выдумка','Картина и художник','Угадай мелодию'):
       i=await tv.evaluate("n=>S.topics.findIndex(t=>t.name==n)",want)
       for _ in range(20):
         c=await tv.evaluate('cur')
         if c==i: break
-        await tv.keyboard.press(('ArrowUp' if c//2>i//2 else 'ArrowDown') if c//2!=i//2 else ('ArrowRight' if c<i else 'ArrowLeft'))
+        await tv.keyboard.press(('ArrowUp' if c//3>i//3 else 'ArrowDown') if c//3!=i//3 else ('ArrowRight' if c<i else 'ArrowLeft'))
       assert await tv.evaluate('cur')==i; await tv.keyboard.press('Enter'); await until(lambda s:s['topics'][i]['on'])
     await shot(tv,'13-topics3'); await tv.keyboard.press('Escape'); await asyncio.sleep(.2); assert await tv.evaluate("document.querySelector('#topics').hidden")
     await tv.keyboard.press('ArrowUp'); await tv.keyboard.press('ArrowRight'); await until(lambda s:not s['single']); await tv.keyboard.press('ArrowUp')
@@ -87,7 +88,7 @@ async def main():
           if s['phase'] in('intro','reveal') : await tv.evaluate('next()')
           await asyncio.sleep(.03)
         allq.append(s['q']+str(s.get('mel',''))+str(s.get('img',''))+'|'.join(sorted(s['answers']))); top.append(s['topic'])
-        await asyncio.gather(*[x.evaluate(f"post('answer',{{a:0,step:{s['step']}}})") for x in ph])
+        await asyncio.gather(*[x.evaluate(f"post('answer',{{a:0,n:7,step:{s['step']}}})") for x in ph])
         s=await until(lambda s:s['phase']=='reveal'); assert all(p['gained']<=15 for p in s['players'])
       await tv.evaluate('next()'); await until(lambda s:s['phase']=='final')
     from collections import Counter
@@ -95,11 +96,11 @@ async def main():
     print('одна тема подряд:',sum(1 for i in range(1,len(top)) if i%23 and top[i]==top[i-1]),'| вопросов',len(allq),'разных',len(set(allq)))
     # самые длинные тексты: влезают ли
     qs=[l.strip().split('|') for l in open('app/src/main/assets/questions.txt',encoding='utf8') if l.count('|')==6 and l[0]!='#']
-    bad=await tv.evaluate('''qs=>{const out=[];for(const q of qs){S={...S,phase:'reveal',step:S.step+1,paused:false,index:0,round:1,mel:q[6].startsWith('mel:')?q[6].slice(4):undefined,img:q[6].startsWith('img:')?'p-'+q[6].split(':')[2]+'.jpg':undefined,topic:'Нидерланды и нидерландский',q:q[0],answers:q.slice(1,5).filter(Boolean),correct:0,fact:q[5],players:[{name:'Мурочка Женечка',score:150,answer:0,gained:30,online:true},{name:'Бася',score:99,answer:0,gained:0,online:true}]};render();
+    bad=await tv.evaluate('''qs=>{const out=[];for(const q of qs){S={...S,phase:'reveal',step:S.step+1,paused:false,index:0,round:1,unit:q[6]=='num'?q[2]:undefined,value:+q[1],mel:q[6].startsWith('mel:')?q[6].slice(4):undefined,img:q[6].startsWith('img:')?'p-'+q[6].split(':')[2]+'.jpg':undefined,topic:'Нидерланды и нидерландский',q:q[0],answers:q[6]=='num'?[]:q.slice(1,5).filter(Boolean),correct:0,fact:q[5],players:[{name:'Мурочка Женечка',score:150,answer:0,gained:30,online:true,num:q[6]=='num'?+q[1]:undefined},{name:'Бася',score:99,answer:0,gained:0,online:true,num:q[6]=='num'?+q[1]*3+9:undefined}]};render();
       const m=document.querySelector('main');if(m.scrollHeight>m.clientHeight+1||m.scrollWidth>m.clientWidth+1)out.push([q[0],m.scrollHeight,m.clientHeight])}return out}''',qs)
     print('overflow tv',bad)
     await ph[0].set_viewport_size(dict(width=360,height=600))
-    bp=await ph[0].evaluate('''qs=>{const out=[];let n=9000;for(const q of qs){S={...S,phase:'question',step:n++,paused:false,mel:q[6].startsWith('mel:')?'x':undefined,img:q[6].startsWith('img:')?'x':undefined,q:q[0],answers:q.slice(1,5).filter(Boolean),players:[{name:'Мурочка',me:true,score:150,mine:-1,online:true}]};render();
+    bp=await ph[0].evaluate('''qs=>{const out=[];let n=9000;for(const q of qs){S={...S,phase:'question',step:n++,paused:false,unit:q[6]=='num'?q[2]:undefined,mel:q[6].startsWith('mel:')?'x':undefined,img:q[6].startsWith('img:')?'x':undefined,q:q[0],answers:q[6]=='num'?[]:q.slice(1,5).filter(Boolean),players:[{name:'Мурочка',me:true,score:150,mine:-1,online:true}]};render();
       const d=document.documentElement;if(d.scrollHeight>innerHeight+1||d.scrollWidth>innerWidth+1)out.push([q[0],d.scrollHeight])}return out}''',qs)
     print('вопросов проверено',len(qs),'overflow phone 360x600',len(bp),bp[:5])
     await b.close(); print('errors',errs)
