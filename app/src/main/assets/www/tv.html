@@ -150,7 +150,7 @@ function paintUpd(){upd.textContent='';const add=(t,x,c)=>{const e=el(t,c,x);upd
  if(s=='installing'){add('h2','Подтвердите установку');add('p','Телевизор спросит, обновить ли приложение. Когда он закончит, откройте МурКвиз снова.')}
  if(s=='error'){add('h2','Не получилось');add('p',U.message);b('OK — попробовать ещё раз')}
  if(s!='installing')add('p','«Назад» — к меню','hint')}
-if(window.TV&&TV.update){TV.checkUpdate();setInterval(()=>{const r=TV.update();if(r==uRaw)return;uRaw=r;U=JSON.parse(r);if(!upd.hidden)paintUpd();if(S&&S.phase=='lobby'&&!Sea.on(S))render()},400)}
+if(window.TV&&TV.update){let shown=false;TV.checkUpdate();setInterval(()=>{const r=TV.update();if(!S||r==uRaw)return;uRaw=r;U=JSON.parse(r);if(U.auto&&!shown&&S&&S.phase=='lobby'){shown=true;foc='upd';upd.hidden=false}if(!upd.hidden)paintUpd();if(S&&S.phase=='lobby'&&!Sea.on(S))render()},400)}
 let cur=0;const T=$('#topics');
 function topics(){const g=T.querySelector('div');g.textContent='';const all=S.topics.every(t=>t.on);
  [...S.topics,{name:all?'Снять все':'Отметить все',plain:1}].forEach((t,i)=>{const b=el('button',(t.on?'on':'')+(t.plain?' plain':'')+(i==cur?' cur':''),t.name);b.onclick=()=>{cur=i;pick()};g.append(b)});

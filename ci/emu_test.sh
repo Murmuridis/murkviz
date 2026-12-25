@@ -16,9 +16,8 @@ adb shell am start -W -n nl.mikem.murkviz/.MainActivity
 shot u1_menu 15
 key DPAD_DOWN DPAD_DOWN DPAD_DOWN DPAD_DOWN DPAD_CENTER; shot u2_found 3
 key DPAD_CENTER; shot u3_permission 4
-adb shell appops set nl.mikem.murkviz REQUEST_INSTALL_PACKAGES allow
-adb shell am start -n nl.mikem.murkviz/.MainActivity
-shot u4_progress 1; shot u5_confirm 20
+key DPAD_CENTER; shot u3b_allowed 1; key BACK
+shot u4_progress 6; shot u5_confirm 20
 press Update Install; sleep 15; shot u6_after 1
 say "после обновления: $(ver)"
 adb uninstall nl.mikem.murkviz

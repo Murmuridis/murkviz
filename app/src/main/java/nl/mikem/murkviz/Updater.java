@@ -33,7 +33,8 @@ class Updater {
     // idle, checking, latest, available, loading, perm, installing, error
     private volatile String state = "idle", message = "", next = "", notes = "", sha = "";
     private volatile int percent;
-    private volatile boolean busy, waitPermission;
+    private volatile boolean auto;   // продолжаем после выдачи разрешения: экран обновления нужно открыть
+    private volatile boolean busy;
 
     Updater(Activity a) {
         app = a;
@@ -47,7 +48,7 @@ class Updater {
 
     String json() {
         return "{\"state\":" + GameServer.str(state) + ",\"version\":" + GameServer.str(version) + ",\"next\":" + GameServer.str(next)
-                + ",\"notes\":" + GameServer.str(notes) + ",\"message\":" + GameServer.str(message) + ",\"percent\":" + percent + "}";
+                + ",\"notes\":" + GameServer.str(notes) + ",\"message\":" + GameServer.str(message) + ",\"percent\":" + percent + ",\"auto\":" + auto + "}";
     }
 
     private void run(final boolean install) {
@@ -78,7 +79,7 @@ class Updater {
     void startInstall() {
         if (!allowed()) {
             state = "perm";
-            waitPermission = true;
+            waiting(System.currentTimeMillis());
             try {
                 app.startActivity(new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES", Uri.parse("package:" + app.getPackageName())));
             } catch (RuntimeException e) {
@@ -91,8 +92,14 @@ class Updater {
 
     /** Вернулись из настроек: если установку разрешили, продолжаем сами. */
     void resumed() {
-        if (waitPermission && allowed()) { waitPermission = false; run(true); }
+        long asked = app.getPreferences(0).getLong("asked", 0);
+        if (asked == 0 || !allowed()) return;
+        waiting(0);
+        if (Math.abs(System.currentTimeMillis() - asked) < 10 * 60000L) { state = "checking"; auto = true; run(true); }
     }
+
+    // Время запоминаем на диске: выдав разрешение, Android может перезапустить приложение
+    private void waiting(long time) { app.getPreferences(0).edit().putLong("asked", time).commit(); }
 
     private boolean allowed() {
         try {   // метод появился в Android 8, а собираем мы по более старой библиотеке
