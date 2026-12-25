@@ -14,7 +14,7 @@ const Sea=(()=>{
  function field(d,o,tap){
   const f=el('div','field'),cs=el('div','cs'),rs=el('div','rs'),bd=el('div','bd');
   for(let i=0;i<10;i++){cs.append(el('span','',A.ABC[i]));rs.append(el('span','',i+1))}
-  bd.innerHTML=A.svg(A.board(d,o));
+  bd.innerHTML=A.svg(A.board(d,{...o,grid:1}));
   if(tap){const g=el('div','cells');for(let c=0;c<100;c++){const m=d.marks[c],b=btn('','',()=>tap(c));b.setAttribute('aria-label',A.cell(c)+(m=='x'?', попадание':m!='.'?', мимо':''));if(o.fire&&m!='.')b.disabled=true;g.append(b)}bd.append(g)}
   f.append(cs,rs,bd);return f}
  function foot(d,a,b){const f=el('div','foot'),m=el('div','mini'),t=el('p','',a);m.innerHTML=A.svg(A.board(d,{grid:1}));t.append(el('br'),b);f.append(m,t);return f}
@@ -81,7 +81,11 @@ const Sea=(()=>{
   const k=[S.phase,S.step,S.paused,me&&me.name,S.phase=='lobby'?JSON.stringify(S.players.map(p=>p.name+p.online)):'',S.phase=='seaPlace'&&s.me>=0?s.sides[s.me].ready:''].join();if(k==key)return;key=k;
   document.body.classList.add('sea');document.querySelector('meta[name=theme-color]').content='#f8f9f4';
   const typed=document.activeElement&&document.activeElement.tagName=='INPUT'?document.activeElement.value:null;
-  main.textContent='';main.className='';draw();const i=main.querySelector('input');if(i&&typed!=null){i.value=typed;i.focus()}}
+  main.textContent='';main.className='';draw();const i=main.querySelector('input');if(i&&typed!=null){i.value=typed;i.focus()}align()}
+ // линии тетради на фоне продолжают линии поля
+ const align=()=>{const f=main.querySelector('.bd'),b=document.body.style;if(!document.body.classList.contains('sea'))return;const r=f&&f.getBoundingClientRect(),g=r?r.width/10:28;
+  b.setProperty('--g',g+'px');b.setProperty('--gx',(r?r.left+scrollX:innerWidth/2)%g-.5+'px');b.setProperty('--gy',(r?r.top+scrollY:0)%g-.5+'px')};
+ addEventListener('resize',align);document.fonts&&document.fonts.ready.then(align);
  const hide=()=>{if(key||document.body.classList.contains('sea')){key='';document.body.classList.remove('sea');document.querySelector('meta[name=theme-color]').content='#0c2a27'}};
  return {on,render,hide};
 })();

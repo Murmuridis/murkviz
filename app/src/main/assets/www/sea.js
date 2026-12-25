@@ -11,7 +11,7 @@ const SeaArt=(()=>{
  const aim=(c,anim)=>`<path transform="translate(${c%10*44} ${Math.floor(c/10)*44})" pathLength="100"${anim?' class="scrib"':''} d="M8 20C10 3 38 4 39 22C39 42 7 42 6 22C6 12 18 2 32 4" fill="none" stroke="${RED}" stroke-width="4" stroke-linecap="round"/>`;
  const frame=`<path d="M-3 1Q200 -3 443 2M440 -4Q443 210 439 444M443 440Q220 443 -4 439M0 444Q-3 200 1 -5" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
  let g='';for(let i=1;i<10;i++)g+=`M${i*44} 0V440M0 ${i*44}H440`;
- const grid=`<path d="M0 0H440V440H0Z" fill="#f8f9f4"/><path d="${g}" stroke="#b9cfe6" stroke-width="2" fill="none"/>`;
+ const grid=`<path d="M0 0H440V440H0Z" fill="#f8f9f4"/><path d="${g}" stroke="#c3d5e9" stroke-width="1.4" fill="none"/>`;
  const board=(d,o={})=>(o.grid?grid:'')+d.ships.map(ship).join('')+frame+marks(d.marks,o.fresh)+(o.aim>=0?aim(o.aim,o.anim):'');
  // кораблик, 270×175
  const boat=(sink)=>{const hull=`<path d="M14 60L4 42L40 43L41 30L66 31L67 14L84 13L85 31L104 30L105 42L176 40L160 62Q80 57 14 60Z" fill="${INK}" fill-opacity=".14"/><path d="M75 14L76 -8M76 -7L96 -2L76 5M34 36L8 29M112 35L142 26M46 37h4M56 37h4M90 37h4M30 51h3M52 51h3M74 51h3M96 51h3M118 51h3"/>`,
