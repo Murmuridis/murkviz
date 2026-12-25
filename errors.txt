@@ -1,0 +1,40 @@
+12-25 13:58:32.316  2417  2417 E chromium: [2417:2417:ERROR:ccs_transport_https.cc(1198)] CreateAndSignJwtAsync() returned invalid JWT. Not attaching to headers.
+12-25 13:58:32.316  2417  2417 E chromium: [2417:2417:ERROR:cast_auth_headers.cc(169)] Unable to update signature header
+12-25 13:58:32.333  4386  4386 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 13:58:32.348  4386  4386 I AndroidRuntime: Using default boot image
+12-25 13:58:32.348  4386  4386 I AndroidRuntime: Leaving lock profiling enabled
+12-25 13:58:32.351  2417  2417 E chromium: [2417:2417:ERROR:ccs_transport_https.cc(1846)] Received response code 401 for message_id = 94b270fd-361d-4c68-843a-f99ca22c2dbd - 
+12-25 13:58:32.351  2417  2483 E chromium: [2417:2483:ERROR:structure_info_from_trusted_devices.cc(379)] Failed to get trusted devices from HDS.
+12-25 13:58:32.469  4386  4386 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 13:58:32.652  4386  4386 D AndroidRuntime: Shutting down VM
+12-25 13:58:33.994  4401  4401 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 13:58:34.030  4401  4401 I AndroidRuntime: Using default boot image
+12-25 13:58:34.030  4401  4401 I AndroidRuntime: Leaving lock profiling enabled
+12-25 13:58:34.139  4401  4401 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 13:58:34.334  4401  4401 D AndroidRuntime: Shutting down VM
+12-25 13:58:35.702  4414  4414 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 13:58:35.720  4414  4414 I AndroidRuntime: Using default boot image
+12-25 13:58:35.720  4414  4414 I AndroidRuntime: Leaving lock profiling enabled
+12-25 13:58:35.799  4414  4414 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 13:58:35.999  4414  4414 D AndroidRuntime: Shutting down VM
+12-25 13:58:38.960  4432  4432 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 13:58:38.989  4432  4432 I AndroidRuntime: Using default boot image
+12-25 13:58:38.989  4432  4432 I AndroidRuntime: Leaving lock profiling enabled
+12-25 13:58:39.131  4432  4432 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 13:58:39.135  4432  4432 D AndroidRuntime: Shutting down VM
+12-25 13:58:40.526  4447  4447 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 13:58:40.546  4447  4447 I AndroidRuntime: Using default boot image
+12-25 13:58:40.546  4447  4447 I AndroidRuntime: Leaving lock profiling enabled
+12-25 13:58:40.730  4447  4447 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 13:58:40.879  4447  4447 D AndroidRuntime: Shutting down VM
+12-25 13:58:43.689  4464  4464 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 13:58:43.697  4464  4464 I AndroidRuntime: Using default boot image
+12-25 13:58:43.697  4464  4464 I AndroidRuntime: Leaving lock profiling enabled
+12-25 13:58:43.787  4464  4464 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 13:58:43.898  4464  4464 D AndroidRuntime: Shutting down VM
+12-25 13:58:45.239  4480  4480 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 13:58:45.257  4480  4480 I AndroidRuntime: Using default boot image
+12-25 13:58:45.258  4480  4480 I AndroidRuntime: Leaving lock profiling enabled
+12-25 13:58:45.406  4480  4480 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-25 13:58:45.526  4480  4480 D AndroidRuntime: Shutting down VM
+12-25 13:58:46.895  4493  4493 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<

@@ -1,0 +1,18 @@
+проверка началась
+до обновления: versionName=1.0.1
+после обновления: versionName=1.0.12
+WebView: Current WebView Update Service state
+фаза после запуска: lobby, адрес: http://10.0.2.16:8099
+после выбора тем: lobby
+один раунд: False (ждём False)
+один раунд: True (ждём True)
+после OK: intro
+пауза: True (ждём True)
+пауза: False (ждём False)
+конец: final (ждём final)
+морской бой выбран: True (ждём True)
+расстановка: seaPlace (ждём seaPlace)
+бой: seaFire (ждём seaFire)
+после паузы и выхода: lobby (ждём lobby)
+процесс на экране после «Назад»: 0 (ждём 0)
+строк с ошибками: 40
