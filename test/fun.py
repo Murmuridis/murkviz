@@ -14,7 +14,7 @@ async def main():
     await tv.keyboard.press('Escape');await asyncio.sleep(.4);await tv.keyboard.press('ArrowDown');await tv.keyboard.press('ArrowDown')
     for want in ('Сценки: без звука','Сценки: выключены'):
       await tv.keyboard.press('Enter');t=await tv.inner_text('#menu button.on');assert t==want,t
-    await tv.keyboard.press('Escape');await asyncio.sleep(9.5);assert await tv.evaluate("S.phase=='reveal'&&document.querySelector('#fun').hidden&&!document.querySelector('#fun *')&&!document.querySelector('#q.open')")
+    await tv.keyboard.press('Escape');await tv.wait_for_function("S.phase=='reveal'",timeout=20000);await asyncio.sleep(.8);assert await tv.evaluate("S.phase=='reveal'&&document.querySelector('#fun').hidden&&!document.querySelector('#fun *')&&!document.querySelector('#q.open')")
     await tv.reload();await asyncio.sleep(.7);assert await tv.evaluate('Fun.label()')=='Сценки: выключены'
     print('выключатель работает и запоминается; ошибки:',e);assert not e and not wide
 asyncio.run(main())

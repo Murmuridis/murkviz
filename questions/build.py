@@ -130,6 +130,7 @@ res.insert(i,('Кино СССР',film+check('',simple('2b_cinema_new.txt'))));r
 j=[n for n,_ in res].index('Наши места');pl=res[j][1];res[j]=('Наши места',[x for x in pl if x[0]!='Шампань'])
 res[j+1:j+1]=[('Бельгия',check('',simple('10_belgium.txt'))),('Пиво',check('',simple('11_beer.txt'))),('Франция',check('',simple('12_france.txt'))),
               ('Шампань',[x for x in pl if x[0]=='Шампань']+check('',simple('13_champagne.txt')))]
+res.insert(1,('История',check('',simple('15_history.txt'))))
 res.append(('Кто ближе',check('',[x for x in closer('14_closer.txt') if (x[1][0].lower(),x[1][1]) not in seen])))
 for name,q in res:assert len(q)>=46,(name,len(q))
 total=0
